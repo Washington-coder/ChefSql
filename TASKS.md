@@ -42,7 +42,7 @@
 - [x] Copiar/importar o `.wasm` para o build do Vite (`?url` ou `public/`)
 - [x] Usar data atual fixa por fase (texto `YYYY-MM-DD`) para validade — determinismo nos testes
 - [x] Proteger o jogo de queries muito pesadas (limite de linhas exibidas + bloqueio de `WITH RECURSIVE`)
-- [ ] Criar seeds dos dias 1 a 4 em `src/game/levels/dayN/seed.sql` (Dia 1 feito; 2–4 pendentes)
+- [x] Criar seeds dos dias 1 a 4 em `src/game/levels/dayN/seed.sql`
 
 ## 4. Motor de avaliação (spec §5.1, §15)
 

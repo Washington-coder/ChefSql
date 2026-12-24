@@ -1,11 +1,12 @@
+import type { DayId } from '../../game/levels/dayContent'
 import './LevelSelectScreen.css'
 
 interface LevelSelectScreenProps {
   onBack: () => void
-  onSelectDay: (dayId: number) => void
+  onSelectDay: (dayId: DayId) => void
 }
 
-const DAYS = [
+const DAYS: { id: DayId; title: string; focus: string }[] = [
   {
     id: 1,
     title: 'Abertura · Quiosque de Rua',

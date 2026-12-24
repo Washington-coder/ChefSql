@@ -7,12 +7,12 @@ import {
   type SqlOutcome,
   type TableOverview,
 } from '../../game/engine/sqlDatabase'
-import { DAY1_EXAMPLES } from '../../game/levels/day1/examples'
-import day1SeedSql from '../../game/levels/day1/seed.sql?raw'
+import { DAY_CONTENT, type DayId } from '../../game/levels/dayContent'
+import { ERROR_EXAMPLES } from '../../game/levels/exampleQueries'
 import './GameScreen.css'
 
 interface GameScreenProps {
-  dayId: number
+  dayId: DayId
   onExit: () => void
 }
 
@@ -20,6 +20,15 @@ type LoadState =
   | { status: 'loading' }
   | { status: 'error'; message: string }
   | { status: 'ready'; database: GameDatabase; tables: TableOverview[] }
+
+function describeAffectedRows(count: number): string {
+  if (count === 0) {
+    return 'Comando executado: nenhuma linha afetada.'
+  }
+  return count === 1
+    ? 'Comando executado: 1 linha afetada.'
+    : `Comando executado: ${count} linhas afetadas.`
+}
 
 function GameScreen({ dayId, onExit }: GameScreenProps) {
   const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' })
@@ -29,13 +38,15 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
 
   useEffect(() => {
     let cancelled = false
+    let openDatabase: GameDatabase | null = null
 
-    createGameDatabase(day1SeedSql)
+    createGameDatabase(DAY_CONTENT[dayId].seedSql)
       .then((database) => {
         if (cancelled) {
           database.close()
           return
         }
+        openDatabase = database
         setLoadState({ status: 'ready', database, tables: database.getTableOverviews() })
       })
       .catch((error: unknown) => {
@@ -46,8 +57,9 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
 
     return () => {
       cancelled = true
+      openDatabase?.close()
     }
-  }, [])
+  }, [dayId])
 
   function handleSubmit(sql: string) {
     if (loadState.status !== 'ready') {
@@ -55,6 +67,7 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
     }
     const nextOutcome = loadState.database.runQuery(sql)
     setOutcome(nextOutcome)
+    setLoadState({ ...loadState, tables: loadState.database.getTableOverviews() })
     if (nextOutcome.status === 'error') {
       // Muda a key do bloco de erro para a animação CSS disparar de novo a cada falha.
       setErrorCount((count) => count + 1)
@@ -112,7 +125,7 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
               <div className="game-screen__examples">
                 <p className="game-screen__example-group">Funcionam</p>
                 <div className="game-screen__chips">
-                  {DAY1_EXAMPLES.works.map((example) => (
+                  {DAY_CONTENT[dayId].examples.map((example) => (
                     <button
                       key={example.label}
                       type="button"
@@ -125,7 +138,7 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
                 </div>
                 <p className="game-screen__example-group">Dão erro de propósito</p>
                 <div className="game-screen__chips">
-                  {DAY1_EXAMPLES.errors.map((example) => (
+                  {ERROR_EXAMPLES.map((example) => (
                     <button
                       key={example.label}
                       type="button"
@@ -153,13 +166,14 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
                     <p className="game-screen__error-detail">Detalhe: {outcome.detail}</p>
                   ) : null}
                 </div>
+              ) : outcome.result.columns.length === 0 ? (
+                <p className="game-screen__hint">{describeAffectedRows(outcome.result.rowCount)}</p>
               ) : (
                 <DataTable
                   columns={outcome.result.columns}
                   rows={outcome.result.rows}
                   totalRowCount={outcome.result.rowCount}
                   truncated={outcome.result.truncated}
-                  emptyMessage="Comando executado: nenhuma linha retornada."
                 />
               )}
             </section>
