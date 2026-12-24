@@ -24,6 +24,18 @@
   --color-gold: #ffc94d;
   --color-green: #7ec850;
   --color-red: #e5484d;
+  --color-red-dark: #6b2228;
+  --color-green-dark: #33571f;
+
+  /* Balão da missão: o único painel claro da interface. */
+  --color-paper: #f5ead8;
+  --color-paper-shadow: #cdb9a6;
+  --color-ink: #2b1a1a;
+
+  --color-patience-eating: #8cc4ee;
+  --color-patience-calm: #8fdc5c;
+  --color-patience-waiting: #ffc94d;
+  --color-patience-angry: #ff4f55;
 }
 
 *,
@@ -88,6 +100,14 @@ button {
   box-shadow: 0 1px 0 0 var(--color-border-dark);
 }
 
+.pixel-button:disabled {
+  transform: none;
+  box-shadow: 0 5px 0 0 var(--color-border-dark);
+  background: var(--color-panel-light);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .pixel-button--primary {
   background: var(--color-fire);
   color: #fff7ef;
@@ -95,6 +115,16 @@ button {
 
 .pixel-button--primary:hover {
   background: #ff7f4d;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Para mudar a distância da sombra, defina --panel-shadow no componente. */

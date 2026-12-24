@@ -1,4 +1,7 @@
-import type { DayId } from '../../game/levels/dayContent'
+import StarRating from '../../components/StarRating/StarRating'
+import { MAX_RATING, MAX_STARS } from '../../game/config'
+import { DAY_CONTENT, DAY_IDS, type DayId } from '../../game/levels/dayContent'
+import { isDayUnlocked, useProgressStore } from '../../game/store/progressStore'
 import './LevelSelectScreen.css'
 
 interface LevelSelectScreenProps {
@@ -6,30 +9,9 @@ interface LevelSelectScreenProps {
   onSelectDay: (dayId: DayId) => void
 }
 
-const DAYS: { id: DayId; title: string; focus: string }[] = [
-  {
-    id: 1,
-    title: 'Abertura · Quiosque de Rua',
-    focus: 'SELECT, WHERE, LIMIT, ORDER BY',
-  },
-  {
-    id: 2,
-    title: 'Horário de Pico · Restaurante',
-    focus: 'COUNT, SUM, GROUP BY',
-  },
-  {
-    id: 3,
-    title: 'Fornecedor · Estoque',
-    focus: 'INSERT, UPDATE, DELETE',
-  },
-  {
-    id: 4,
-    title: 'Banquete · Cozinha Sofisticada',
-    focus: 'INNER JOIN',
-  },
-]
-
 function LevelSelectScreen({ onBack, onSelectDay }: LevelSelectScreenProps) {
+  const progress = useProgressStore((state) => state.progress)
+
   return (
     <main className="level-select-screen">
       <header className="level-select-screen__header">
@@ -45,18 +27,45 @@ function LevelSelectScreen({ onBack, onSelectDay }: LevelSelectScreenProps) {
       </header>
 
       <section className="level-select-screen__grid" aria-label="Dias de trabalho">
-        {DAYS.map((day) => (
-          <button
-            key={day.id}
-            type="button"
-            className="pixel-panel level-select-screen__card"
-            onClick={() => onSelectDay(day.id)}
-          >
-            <span className="level-select-screen__card-day">Dia {day.id}</span>
-            <span className="level-select-screen__card-title">{day.title}</span>
-            <span className="level-select-screen__card-focus">{day.focus}</span>
-          </button>
-        ))}
+        {DAY_IDS.map((dayId) => {
+          const { title, place, focus } = DAY_CONTENT[dayId]
+          const record = progress[dayId]
+          const isUnlocked = isDayUnlocked(progress, dayId)
+          return (
+            <button
+              key={dayId}
+              type="button"
+              className="pixel-panel level-select-screen__card"
+              disabled={!isUnlocked}
+              onClick={() => onSelectDay(dayId)}
+            >
+              <span className="level-select-screen__card-day">Dia {dayId}</span>
+              <span className="level-select-screen__card-title">
+                {title} · {place}
+              </span>
+              <span className="level-select-screen__card-focus">{focus}</span>
+              {isUnlocked ? (
+                <StarRating
+                  value={record?.stars ?? 0}
+                  max={MAX_STARS}
+                  label={`${record?.stars ?? 0} de ${MAX_STARS} estrelas`}
+                />
+              ) : (
+                <span className="level-select-screen__card-status">
+                  Bloqueado: termine o dia {dayId - 1}
+                </span>
+              )}
+              {record !== undefined ? (
+                <span className="level-select-screen__card-status">
+                  {record.score} pontos
+                  {record.averageRating !== null
+                    ? ` · clientes ${record.averageRating.toLocaleString('pt-BR')}/${MAX_RATING}`
+                    : ''}
+                </span>
+              ) : null}
+            </button>
+          )
+        })}
       </section>
 
       <footer className="level-select-screen__footer">

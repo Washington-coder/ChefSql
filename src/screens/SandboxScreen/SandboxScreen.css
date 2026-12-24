@@ -1,0 +1,124 @@
+.sandbox-screen {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, var(--color-panel-light) 0%, transparent 62%),
+    var(--color-bg-deep);
+}
+
+.sandbox-screen__header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 4px solid var(--color-border-dark);
+  background: linear-gradient(180deg, var(--color-panel) 0%, var(--color-panel-deep) 100%);
+}
+
+.sandbox-screen__header .pixel-button,
+.sandbox-screen__days .pixel-button {
+  justify-self: start;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.6rem;
+  border-width: 2px;
+  box-shadow: 0 3px 0 0 var(--color-border-dark);
+}
+
+.sandbox-screen__header .sandbox-screen__reset {
+  justify-self: end;
+}
+
+.sandbox-screen__days .pixel-button[aria-pressed='true'] {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.sandbox-screen__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.sandbox-screen__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+}
+
+.sandbox-screen__intro {
+  margin: 0;
+  color: var(--color-text-dim);
+  font-size: 0.88rem;
+}
+
+.sandbox-screen__days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.sandbox-screen__content .sql-editor__highlight,
+.sandbox-screen__content .sql-editor__input {
+  min-height: 7rem;
+}
+
+.sandbox-screen__content .data-tabs {
+  height: 20rem;
+}
+
+.sandbox-screen__examples {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+}
+
+.sandbox-screen__example-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.sandbox-screen__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.sandbox-screen__chip {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-border-dark);
+  border-left: 6px solid var(--color-green);
+  font-size: 0.78rem;
+  background: var(--color-panel-light);
+  transition: transform 100ms ease;
+}
+
+.sandbox-screen__chip--recipe {
+  border-left-color: var(--color-gold);
+}
+
+.sandbox-screen__chip--error {
+  border-left-color: var(--color-red);
+}
+
+.sandbox-screen__chip:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 540px) {
+  .sandbox-screen__header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .sandbox-screen__title {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}

@@ -1,0 +1,40 @@
+.kitchen-stage {
+  position: relative;
+  border-block: 4px solid var(--color-border-dark);
+  background: var(--color-bg-deep);
+}
+
+.kitchen-stage__scene {
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--color-panel);
+}
+
+.kitchen-stage__scene canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.kitchen-stage__error {
+  margin: 0;
+  padding: 1rem;
+  color: var(--color-text-dim);
+}
+
+.kitchen-stage__queue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem 1.1rem;
+  padding: 0.35rem 1rem;
+  background: var(--color-panel);
+}
+
+.kitchen-stage__queue-label {
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  color: var(--color-gold);
+}

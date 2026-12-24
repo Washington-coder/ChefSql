@@ -1,0 +1,40 @@
+.patience-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.patience-bar__label {
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
+.patience-bar--angry .patience-bar__label {
+  color: var(--color-patience-angry);
+}
+
+.patience-bar__track {
+  width: 3.6rem;
+  height: 0.6rem;
+  border: 2px solid #3a2420;
+  background: #3a2420;
+}
+
+.patience-bar__fill {
+  height: 100%;
+  background: var(--color-patience-calm);
+  transition: width 1s linear;
+}
+
+.patience-bar--waiting .patience-bar__fill {
+  background: var(--color-patience-waiting);
+}
+
+.patience-bar--angry .patience-bar__track {
+  background: var(--color-patience-angry);
+}
+
+.patience-bar--eating .patience-bar__fill {
+  background: var(--color-patience-eating);
+}

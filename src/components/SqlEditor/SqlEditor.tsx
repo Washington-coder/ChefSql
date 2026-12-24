@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type ChangeEvent, type KeyboardEvent } from 'react'
+import QueryHistory from './QueryHistory'
 import SqlSuggestions from './SqlSuggestions'
 import { tokenizeSql } from './sqlSyntax'
 import { getSuggestionId, SUGGESTIONS_ID, useSqlAutocomplete } from './useSqlAutocomplete'
@@ -9,6 +10,9 @@ interface SqlEditorProps {
   value: string
   onChange: (value: string) => void
   placeholder?: string
+  /** Consultas já executadas, da mais recente para a mais antiga. */
+  history?: string[]
+  autoFocus?: boolean
 }
 
 function renderHighlightedSql(sql: string) {
@@ -24,6 +28,8 @@ function SqlEditor({
   value,
   onChange,
   placeholder = 'Escreva sua consulta SQL...',
+  history = [],
+  autoFocus = false,
 }: SqlEditorProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const highlightRef = useRef<HTMLPreElement>(null)
@@ -77,6 +83,11 @@ function SqlEditor({
     inputRef.current?.focus()
   }
 
+  function handleChooseHistory(sql: string) {
+    onChange(sql)
+    inputRef.current?.focus()
+  }
+
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
       event.preventDefault()
@@ -94,7 +105,7 @@ function SqlEditor({
           Editor SQL
         </label>
         <span className="sql-editor__hint" role="status">
-          {completion === null ? 'Ctrl+Enter para confirmar' : 'Tab completa · Esc fecha'}
+          {completion === null ? 'Ctrl+Enter para executar' : 'Tab completa · Esc fecha'}
         </span>
       </div>
       <div className="sql-editor__body">
@@ -122,6 +133,7 @@ function SqlEditor({
           aria-controls={completion === null ? undefined : SUGGESTIONS_ID}
           aria-activedescendant={activeIndex === null ? undefined : getSuggestionId(activeIndex)}
           placeholder={placeholder}
+          autoFocus={autoFocus}
           spellCheck={false}
           autoCapitalize="off"
           autoComplete="off"
@@ -137,11 +149,12 @@ function SqlEditor({
         )}
       </div>
       <div className="sql-editor__actions">
+        <QueryHistory queries={history} onChoose={handleChooseHistory} />
         <button type="button" className="pixel-button" onClick={handleClear}>
           Limpar
         </button>
         <button type="button" className="pixel-button pixel-button--primary" onClick={handleSubmit}>
-          Confirmar
+          Executar
         </button>
       </div>
     </section>

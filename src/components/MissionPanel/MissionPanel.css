@@ -1,0 +1,94 @@
+.mission-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem 0.8rem;
+  border: 4px solid var(--color-border-dark);
+  background: var(--color-paper);
+  box-shadow: inset 0 -4px 0 0 var(--color-paper-shadow);
+  color: var(--color-ink);
+}
+
+/* Ponta do balão, na direção do chef. */
+.mission-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 15%;
+  z-index: 2;
+  border: 12px solid transparent;
+  border-top-color: var(--color-paper-shadow);
+  border-bottom: 0;
+}
+
+.mission-panel__label {
+  position: absolute;
+  top: -0.8rem;
+  left: 1rem;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border: 3px solid var(--color-border-dark);
+  background: var(--color-fire);
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: var(--color-border-dark);
+}
+
+.mission-panel--completed .mission-panel__label {
+  background: var(--color-green);
+  animation: mission-pop 350ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes mission-pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+.mission-panel__story,
+.mission-panel__objective {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.mission-panel__objective {
+  font-weight: 700;
+  color: #a5310c;
+}
+
+.mission-panel--completed .mission-panel__objective {
+  color: var(--color-green-dark);
+}
+
+.mission-panel__hints {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.mission-panel__hints li {
+  display: inline;
+  margin-right: 0.6rem;
+}
+
+.mission-panel .pixel-button {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.62rem;
+}
+
+.mission-panel .hint-button:enabled {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+@media (max-width: 540px) {
+  .mission-panel {
+    grid-template-columns: 1fr;
+  }
+}

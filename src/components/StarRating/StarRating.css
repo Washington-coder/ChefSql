@@ -1,0 +1,21 @@
+.star-rating {
+  --star-size: 32px;
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+/* A folha ui-icons tem três quadros de 16 px: vazia, metade e cheia. */
+.star-rating__star {
+  width: var(--star-size);
+  height: var(--star-size);
+  background: url('/assets/sprites/ui-icons.png') 0 0 / 300% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.star-rating__star--half {
+  background-position-x: 50%;
+}
+
+.star-rating__star--full {
+  background-position-x: 100%;
+}

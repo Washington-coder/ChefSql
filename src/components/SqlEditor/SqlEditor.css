@@ -135,3 +135,37 @@
 .sql-token--function {
   color: #ff8fa3;
 }
+
+.query-history {
+  position: relative;
+  margin-right: auto;
+}
+
+.query-history__list {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 3;
+  width: min(26rem, 80vw);
+  max-height: 12rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: 3px solid var(--color-border-dark);
+  background: var(--color-panel-light);
+}
+
+.query-history__entry {
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.query-history__entry:hover {
+  background: var(--color-border);
+}

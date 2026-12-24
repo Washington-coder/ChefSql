@@ -1,39 +1,58 @@
-import { useState } from 'react'
-import type { DayId } from './game/levels/dayContent'
+import { useCallback, useState } from 'react'
+import { DAY_IDS, type DayId } from './game/levels/dayContent'
+import type { DayResult } from './game/store/gameStore'
 import GameScreen from './screens/GameScreen/GameScreen'
 import LevelSelectScreen from './screens/LevelSelectScreen/LevelSelectScreen'
 import ResultScreen from './screens/ResultScreen/ResultScreen'
 import SandboxScreen from './screens/SandboxScreen/SandboxScreen'
 import TitleScreen from './screens/TitleScreen/TitleScreen'
 
-export type ScreenName = 'title' | 'levelSelect' | 'game' | 'result' | 'sandbox'
+type Screen =
+  | { name: 'title' | 'levelSelect' | 'sandbox' }
+  | { name: 'game'; dayId: DayId }
+  | { name: 'result'; result: DayResult }
 
 function App() {
-  const [screen, setScreen] = useState<ScreenName>('title')
-  const [activeDay, setActiveDay] = useState<DayId>(1)
+  const [screen, setScreen] = useState<Screen>({ name: 'title' })
 
-  function navigate(nextScreen: ScreenName) {
-    setScreen(nextScreen)
+  function playDay(dayId: DayId) {
+    setScreen({ name: 'game', dayId })
   }
 
-  function handleSelectDay(dayId: DayId) {
-    setActiveDay(dayId)
-    navigate('game')
-  }
+  const showResult = useCallback((result: DayResult) => setScreen({ name: 'result', result }), [])
 
-  switch (screen) {
+  switch (screen.name) {
     case 'levelSelect':
-      return <LevelSelectScreen onBack={() => navigate('title')} onSelectDay={handleSelectDay} />
+      return <LevelSelectScreen onBack={() => setScreen({ name: 'title' })} onSelectDay={playDay} />
     case 'game':
-      return <GameScreen key={activeDay} dayId={activeDay} onExit={() => navigate('levelSelect')} />
-    case 'result':
-      return <ResultScreen onBackToTitle={() => navigate('title')} />
-    case 'sandbox':
-      return <SandboxScreen onBack={() => navigate('title')} />
-    case 'title':
-    default:
       return (
-        <TitleScreen onPlay={() => navigate('levelSelect')} onSandbox={() => navigate('sandbox')} />
+        <GameScreen
+          key={screen.dayId}
+          dayId={screen.dayId}
+          onExit={() => setScreen({ name: 'levelSelect' })}
+          onFinish={showResult}
+        />
+      )
+    case 'result': {
+      const { dayId } = screen.result
+      return (
+        <ResultScreen
+          result={screen.result}
+          nextDayId={DAY_IDS.find((id) => id > dayId) ?? null}
+          onNextDay={playDay}
+          onReplay={() => playDay(dayId)}
+          onBackToMap={() => setScreen({ name: 'levelSelect' })}
+        />
+      )
+    }
+    case 'sandbox':
+      return <SandboxScreen onBack={() => setScreen({ name: 'title' })} />
+    case 'title':
+      return (
+        <TitleScreen
+          onPlay={() => setScreen({ name: 'levelSelect' })}
+          onSandbox={() => setScreen({ name: 'sandbox' })}
+        />
       )
   }
 }

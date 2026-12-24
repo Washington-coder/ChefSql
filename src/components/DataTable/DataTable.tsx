@@ -7,6 +7,8 @@ interface DataTableProps {
   totalRowCount?: number
   truncated?: boolean
   emptyMessage?: string
+  /** Destaca uma linha: vermelho para cliente irritado, verde para o que acabou de mudar. */
+  getRowTone?: (row: CellValue[], rowIndex: number) => 'angry' | 'changed' | undefined
 }
 
 function DataTable({
@@ -15,6 +17,7 @@ function DataTable({
   totalRowCount,
   truncated = false,
   emptyMessage = 'Nenhuma linha retornada.',
+  getRowTone,
 }: DataTableProps) {
   return (
     <div className="data-table">
@@ -25,8 +28,9 @@ function DataTable({
           <table className="data-table__grid">
             <thead>
               <tr>
-                {columns.map((column) => (
-                  <th key={column} scope="col">
+                {columns.map((column, columnIndex) => (
+                  // Um JOIN pode trazer duas colunas com o mesmo nome, como id.
+                  <th key={columnIndex} scope="col">
                     {column}
                   </th>
                 ))}
@@ -34,7 +38,7 @@ function DataTable({
             </thead>
             <tbody>
               {rows.map((row, rowIndex) => (
-                <tr key={rowIndex}>
+                <tr key={rowIndex} data-tone={getRowTone?.(row, rowIndex)}>
                   {row.map((cell, cellIndex) => (
                     <td key={`${rowIndex}-${cellIndex}`}>
                       {cell === null ? (

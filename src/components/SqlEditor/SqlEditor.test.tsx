@@ -20,18 +20,18 @@ describe('SqlEditor', () => {
     render(<Harness />)
 
     expect(screen.getByLabelText('Editor SQL')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Confirmar' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Executar' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Limpar' })).toBeInTheDocument()
   })
 
-  it('calls onSubmit with the typed SQL when Confirmar is clicked', async () => {
+  it('calls onSubmit with the typed SQL when Executar is clicked', async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn()
     render(<Harness onSubmit={onSubmit} />)
 
     const input = screen.getByLabelText('Editor SQL')
     await user.type(input, 'SELECT * FROM geladeira')
-    await user.click(screen.getByRole('button', { name: 'Confirmar' }))
+    await user.click(screen.getByRole('button', { name: 'Executar' }))
 
     expect(onSubmit).toHaveBeenCalledTimes(1)
     expect(onSubmit).toHaveBeenCalledWith('SELECT * FROM geladeira')
@@ -53,7 +53,7 @@ describe('SqlEditor', () => {
     const onSubmit = vi.fn()
     render(<Harness onSubmit={onSubmit} />)
 
-    await user.click(screen.getByRole('button', { name: 'Confirmar' }))
+    await user.click(screen.getByRole('button', { name: 'Executar' }))
 
     expect(onSubmit).not.toHaveBeenCalled()
   })
@@ -70,13 +70,13 @@ describe('SqlEditor', () => {
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
-  it('renders Limpar before Confirmar', () => {
+  it('renders Limpar before Executar', () => {
     render(<Harness />)
 
     const limpar = screen.getByRole('button', { name: 'Limpar' })
-    const confirmar = screen.getByRole('button', { name: 'Confirmar' })
+    const executar = screen.getByRole('button', { name: 'Executar' })
 
-    expect(limpar.compareDocumentPosition(confirmar) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0)
+    expect(limpar.compareDocumentPosition(executar) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0)
   })
 
   it('renders highlighted tokens behind the textarea', async () => {

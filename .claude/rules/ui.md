@@ -28,13 +28,16 @@ A interface já tem uma identidade: cozinha escura, pixel art, bordas grossas e 
 
 ## Peças da interface
 
-- **Botão**: classe global `pixel-button`, com `pixel-button--primary` na ação principal (no máximo uma por grupo). Em botões lado a lado, a principal vem por último: "Limpar", depois "Confirmar".
+- **Botão**: classe global `pixel-button`, com `pixel-button--primary` na ação principal (no máximo uma por grupo). Em botões lado a lado, a principal vem por último: "Limpar", depois "Executar".
 - **Painel**: classe global `pixel-panel`, que já traz borda, fundo e sombra dura. O componente só define tamanho e espaçamento. Para outra distância de sombra, defina `--panel-shadow` nele.
 - **Tela**: `<main>` com `min-height: 100dvh`, fundo `--color-bg-deep` com brilho radial no topo e conteúdo centralizado com largura máxima.
 - **Cabeçalho**: grade `1fr auto 1fr`, com botão de voltar compacto à esquerda, `<h1>` no centro e selo de status ou espaçador à direita.
 - **Tabela de dados**: sempre o componente `DataTable`.
 - **Editor de SQL**: sempre o componente `SqlEditor`.
-- **Tela ainda não implementada**: `PlaceholderScreen`, a ser substituído quando a tela for feita.
+- **Dados do banco**: componente `DataTabs`, com o mapa das tabelas como aba padrão e até duas tabelas lado a lado.
+- **Resposta de uma consulta**: componente `QueryResult`, que já trata erro, resposta errada e resultado vazio.
+- **Balão da missão**: `MissionPanel`, o único painel claro (`--color-paper` e `--color-ink`).
+- **Estrelas**: componente `StarRating`, para a fase (3) e para a nota dos clientes (5).
 - Cantos retos e sombras sem desfoque. Não use bibliotecas de UI, Tailwind nem CSS Modules.
 
 ## Estados
