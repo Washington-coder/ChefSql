@@ -4,7 +4,7 @@
 
 **Chef SQL** é um jogo de navegador para aprender e praticar SQL. O jogador é um chefe de cozinha que gerencia um restaurante resolvendo missões narrativas com comandos SQL reais (`SELECT`, `WHERE`, `LIMIT`, `ORDER BY`, `COUNT`, `SUM`, `GROUP BY`, `INSERT`, `UPDATE`, `DELETE`, `INNER JOIN`). A progressão é dividida em "Dias de Trabalho" (Dia 1 a Dia 4), do quiosque de rua ao restaurante sofisticado.
 
-- **Especificação funcional completa**: `especificacao-chef-sql.md` — é a **fonte da verdade** para regras do jogo, tabelas, missões, telas e critérios de aceitação. Leia antes de implementar qualquer feature.
+- **Especificação funcional completa**: `specifications.md` — é a **fonte da verdade** para regras do jogo, tabelas, missões, telas e critérios de aceitação. Leia antes de implementar qualquer feature.
 - **Visual**: pixel art estilo retro + animações modernas (tweens, partículas, easing suave, squash & stretch).
 - **Arquitetura**: SPA 100% client-side, sem backend obrigatório. O SQL roda no navegador via `sql.js` (SQLite em WebAssembly).
 
@@ -17,7 +17,7 @@
 | UI | React |
 | Estado | Zustand |
 | Motor SQL | sql.js |
-| Cena 2D / animações de jogo | Phaser 3 |
+| Cena 2D / animações de jogo | Phaser 4 |
 | Testes | Vitest + React Testing Library (+ Playwright para E2E, opcional) |
 | Lint / formatação | ESLint (flat config com type-checking) + Prettier |
 | Persistência | `localStorage` (via um módulo de storage isolado) |
@@ -55,12 +55,16 @@ src/
       sqlDatabase.ts       # wrapper do sql.js: criar banco, executar query, reset
       evaluator.ts         # compara a query do jogador com o objetivo da missão
       evaluator.test.ts
+      queryGuard.ts        # bloqueia comandos que o jogador não pode executar (DROP, PRAGMA...)
       commandDetector.ts   # identifica o tipo de comando (SELECT, DELETE...) para animações
     levels/                # conteúdo do jogo (dados, não lógica)
       day1/
         seed.sql           # dados iniciais do dia
+        examples.ts        # consultas de exemplo do dia
         missions.ts        # definição das missões do dia
       day2/ ...
+      dayContent.ts        # reúne seed e exemplos de cada dia; é daqui que as telas leem
+      exampleQueries.ts    # tipo dos exemplos e os exemplos de erro, comuns a todos os dias
       schema.sql           # CREATE TABLE das 4 tabelas do jogo
     scoring/
       scoring.ts           # cálculo de pontos e estrelas (funções puras)
@@ -193,7 +197,7 @@ Testes são obrigatórios. Eles são a especificação executável do jogo.
 
 ## Fluxo de trabalho para agentes
 
-1. **Leia** a especificação (`especificacao-chef-sql.md`) e este arquivo antes de começar.
+1. **Leia** a especificação (`specifications.md`) e este arquivo antes de começar.
 2. **Entenda a tarefa** e, se algo for ambíguo, pergunte ao usuário antes de assumir.
 3. **Planeje em passos pequenos** e entregáveis (uma feature/missão/componente por vez).
 4. **Escreva ou atualize os testes** do comportamento esperado.

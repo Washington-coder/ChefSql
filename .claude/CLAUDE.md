@@ -1,0 +1,37 @@
+@../AGENTS.md
+
+# Claude Code no Chef SQL
+
+O `AGENTS.md` importado acima traz as regras do projeto e continua sendo o lugar de editá-las. Este arquivo só acrescenta o que é específico do dia a dia com o Claude Code. Não remova o import: com um `CLAUDE.md` presente, o Claude Code não carrega o `AGENTS.md` sozinho.
+
+## Antes de implementar
+
+- Localize a tarefa em `TASKS.md` e leia a seção de `specifications.md` indicada entre parênteses.
+- Se a tarefa mexe em interface, siga o padrão visual consolidado, descrito em `.claude/rules/ui.md`. Tela nova deve parecer parte do mesmo jogo.
+
+## Quando uma tarefa está pronta (Done)
+
+Uma tarefa só é Done depois que as validações **rodaram nesta sessão, após a última alteração**, e todas passaram:
+
+```bash
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npm run build
+```
+
+- Elas não dependem umas das outras: rode em paralelo.
+- O comportamento novo precisa ter teste, e bug corrigido precisa de teste de regressão.
+- Se algo falhar, corrija a causa. Nunca pule, apague ou afrouxe um teste para passar.
+- Se não foi possível rodar alguma validação, diga isso e deixe a tarefa como pendente.
+
+Só então atualize o `TASKS.md`:
+
+- Use `[x]` apenas quando **tudo** o que a linha descreve existe no código.
+- Tarefa parcial continua `[ ]`, com uma nota curta no fim: `(X feito; falta Y)`.
+
+## Particularidades do ambiente
+
+- **Testes no Windows**: se todos os arquivos falharem com `Vitest failed to find the current suite`, o problema é o diretório atual com a letra do drive minúscula (`c:\`), não o código. Rode pelo PowerShell ou, no Git Bash, execute `cd "$(pwd)"` antes.
+- **Phaser**: o projeto usa a versão 4. Muitos exemplos na internet são da 3, então confira a API da versão 4 antes de escrever a cena.

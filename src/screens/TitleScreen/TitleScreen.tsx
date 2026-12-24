@@ -80,7 +80,7 @@ function TitleScreen({ onPlay, onSandbox }: TitleScreenProps) {
             </p>
             <ul className="title-screen__credits-list">
               <li>Arte e conceito: pixel art retro + animações modernas</li>
-              <li>Stack: React, TypeScript, Vite, Phaser 3, sql.js</li>
+              <li>Stack: React, TypeScript, Vite, Phaser 4, sql.js</li>
             </ul>
             <button
               ref={closeButtonRef}

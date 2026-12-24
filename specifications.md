@@ -277,7 +277,7 @@ A tela principal é dividida verticalmente (de cima para baixo):
 | Estilo | **CSS Modules** ou **Tailwind CSS** | Escopo isolado e prototipagem rápida. |
 | Estado | **Zustand** | Leve, simples, bom para estado do jogo. |
 | Motor SQL | **sql.js** (SQLite → WebAssembly) | Executa SQL real no navegador, sem backend. |
-| Animações 2D | **Phaser 3** | Excelente para pixel art, spritesheets, tweens e partículas. |
+| Animações 2D | **Phaser 4** | Excelente para pixel art, spritesheets, tweens e partículas. |
 | Testes | **Vitest** + **React Testing Library** | Testes do motor SQL e dos componentes. |
 | Persistência | **localStorage** (ou IndexedDB) | Salvar progresso sem backend. |
 
@@ -289,7 +289,7 @@ A tela principal é dividida verticalmente (de cima para baixo):
 - **Animações via CSS/SVG:** suficientes se a cena for simples; Phaser é recomendado para cenas com sprites, partículas e estados mais ricos.
 - **Backend (Node + banco real):** desnecessário para o MVP; pode ser adicionado futuramente para ranking online.
 
-> **Recomendação final:** React + TypeScript + Vite + Zustand + sql.js + Phaser 3 (cenário) + Vitest.
+> **Recomendação final:** React + TypeScript + Vite + Zustand + sql.js + Phaser 4 (cenário) + Vitest.
 
 ---
 
@@ -306,7 +306,7 @@ A tela principal é dividida verticalmente (de cima para baixo):
 |                     Camada de Domínio (núcleo)               |
 |  Motor SQL (sql.js) | Avaliador de Missão | Gerador de Seed  |
 +--------------------------------------------------------------+
-|              Camada de Apresentação Gráfica (Phaser 3)       |
+|              Camada de Apresentação Gráfica (Phaser 4)       |
 |  Cena 2D pixel art | Animações reativas | Personagens        |
 +--------------------------------------------------------------+
 |                    Camada de Persistência (localStorage)     |

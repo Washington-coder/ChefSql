@@ -56,18 +56,18 @@
 
 ## 5. Seleção de Fase / Mapa da Carreira (spec §8)
 
-- [ ] Implementar tela com os dias desbloqueados sequencialmente
+- [ ] Implementar tela com os dias desbloqueados sequencialmente (tela com os 4 dias feita; falta o bloqueio sequencial)
 - [ ] Exibir estrelas conquistadas por dia
 - [ ] Persistir desbloqueio e estrelas (ver seção 12)
 
 ## 6. Tela de Jogo (spec §9)
 
-- [ ] Montar layout vertical: cena 2D no topo, contexto da missão, área de dados, editor SQL
+- [ ] Montar layout vertical: cena 2D no topo, contexto da missão, área de dados, editor SQL (dados e editor feitos; faltam cena e contexto da missão)
 - [ ] Componente `MissionPanel` — texto da missão atual
-- [x] Componente `DataTable` — exibir tabelas do banco e resultado da última query (linha destacada em vermelho quando cliente irritado)
-- [x] Componente `SqlEditor` — editor com destaque de sintaxe, botão "Executar" e histórico de consultas
-- [ ] Atalho de teclado `Ctrl+Enter` para executar a query
-- [ ] Feedback visual imediato de acerto (animação de sucesso) e erro (mensagem amigável, sem penalidade dura)
+- [ ] Componente `DataTable` — exibir tabelas do banco e resultado da última query (linha destacada em vermelho quando cliente irritado) (tabelas e resultado feitos; falta o destaque vermelho)
+- [ ] Componente `SqlEditor` — editor com destaque de sintaxe, botão "Executar" e histórico de consultas (destaque e botão feitos, com o rótulo "Confirmar"; falta o histórico)
+- [x] Atalho de teclado `Ctrl+Enter` para executar a query
+- [ ] Feedback visual imediato de acerto (animação de sucesso) e erro (mensagem amigável, sem penalidade dura) (erro feito; falta a animação de acerto)
 
 ## 7. Barra de Paciência (spec §5.2, §5.7, RF04)
 
@@ -138,7 +138,7 @@
 ## 16. Testes e Qualidade (spec §17, AGENTS.md "Critérios de pronto")
 
 - [x] Testes da tela de título
-- [ ] Testes dos componentes principais (`SqlEditor`, `DataTable`, `PatienceBar`)
+- [ ] Testes dos componentes principais (`SqlEditor`, `DataTable`, `PatienceBar`) (`SqlEditor` e `DataTable` feitos; falta `PatienceBar`)
 - [ ] Cobertura mínima de 80% em `src/game/engine`, `src/game/scoring` e `src/game/patience`
 - [ ] Bug corrigido sempre acompanhado de teste de regressão
 - [x] Pipeline verde: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build`
