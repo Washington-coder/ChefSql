@@ -31,6 +31,14 @@ Só então atualize o `TASKS.md`:
 - Use `[x]` apenas quando **tudo** o que a linha descreve existe no código.
 - Tarefa parcial continua `[ ]`, com uma nota curta no fim: `(X feito; falta Y)`.
 
+## Commit e push
+
+- Faça commit e push direto na `main`, sem criar branch nem pull request. O dono do projeto decidiu isso em 24/12/2026, e a autorização vale para as próximas sessões.
+- Só envie trabalho que esteja Done, conforme a seção acima.
+- Um assunto por commit, no formato descrito no `AGENTS.md`.
+- Arquivo que você não criou e que não faz parte da tarefa fica fora do commit. Avise que ele existe.
+- Isso não inclui reescrever o histórico: `push --force` e semelhantes continuam exigindo confirmação.
+
 ## Particularidades do ambiente
 
 - **Testes no Windows**: se todos os arquivos falharem com `Vitest failed to find the current suite`, o problema é o diretório atual com a letra do drive minúscula (`c:\`), não o código. Rode pelo PowerShell ou, no Git Bash, execute `cd "$(pwd)"` antes.
