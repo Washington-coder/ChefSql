@@ -80,6 +80,8 @@ src/
       KitchenScene.ts
       animations.ts
       sceneEvents.ts       # contrato de eventos entre o jogo e a cena
+      artAssets.ts         # carrega sprites e cenários e registra as animações
+      sceneLayout.ts       # posições e ordem de desenho da cena
     storage/
       progressStorage.ts   # leitura/escrita no localStorage (único ponto de acesso)
   components/              # componentes de UI reutilizáveis
@@ -96,9 +98,10 @@ src/
     GameScreen/
     ResultScreen/
     SandboxScreen/
+  demo/                    # demonstração da arte (art-demo.html, só em desenvolvimento)
   shared/                  # utilitários genéricos (formatters, tipos comuns, hooks)
 public/
-  assets/                  # sprites, spritesheets, tilesets, fontes pixel art
+  assets/                  # sprites, cenários, fontes pixel art (guia: docs/art-guide.md)
 ```
 
 Regras da estrutura:

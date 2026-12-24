@@ -1,0 +1,35 @@
+.art-demo {
+  display: grid;
+  gap: 20px;
+  width: min(1488px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.art-demo h1,
+.art-demo h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  color: var(--color-gold);
+}
+
+.art-demo h1 {
+  font-size: 24px;
+}
+
+.art-demo h2 {
+  font-size: 12px;
+}
+
+.art-demo canvas {
+  display: block;
+  max-width: 100%;
+  image-rendering: pixelated;
+}
+
+.art-demo__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

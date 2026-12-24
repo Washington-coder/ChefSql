@@ -117,7 +117,7 @@
 - [ ] Animar `UPDATE` → chefe reetiqueta/organiza itens
 - [ ] Animar `INNER JOIN` → linha de montagem conecta pedidos e receitas
 - [ ] Animar erro → personagem dá de ombros / leve shake
-- [ ] Sprites/tilesets/fontes em `public/assets/sprites`, `public/assets/tilesets`
+- [ ] Sprites/tilesets/fontes em `public/assets/sprites`, `public/assets/tilesets` (sprites, fonte e cenários prontos em imagem inteira, ver [`docs/art-guide.md`](docs/art-guide.md); tilesets pendentes)
 - [ ] Lazy-load do Phaser e do sql.js se o bundle inicial ficar grande
 - [ ] Manter 60 fps na cena sem re-render do React por frame
 
@@ -128,7 +128,7 @@
 - [ ] **Dia 3 — Fornecedor** (`INSERT`, `UPDATE`, `DELETE`): registrar ingredientes, atualizar quantidades, remover vencidos
 - [ ] **Dia 4 — Banquete** (`INNER JOIN`): cruzar pedidos com receitas, listar pratos e ingredientes
 - [ ] Teste de cada missão de cada dia: solução de referência é aceita pelo avaliador contra o seed
-- [ ] Personagens: diálogos e contexto narrativo do Ajudante (e Fornecedor no Dia 3)
+- [ ] Personagens: contexto narrativo no balão fixo do topo (e Fornecedor no Dia 3)
 
 ## 15. Tela de Resultado do Dia (spec §8, §5.7)
 

@@ -1,0 +1,800 @@
+{
+  "chef": {
+    "file": "chef.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "idle": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 4,
+        "repeat": -1
+      },
+      "walk": {
+        "start": 6,
+        "end": 9,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "select": {
+        "start": 12,
+        "end": 17,
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "insert": {
+        "start": 18,
+        "end": 23,
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "update": {
+        "start": 24,
+        "end": 29,
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "delete": {
+        "start": 30,
+        "end": 35,
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "join": {
+        "start": 36,
+        "end": 41,
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "error": {
+        "start": 42,
+        "end": 46,
+        "frameRate": 7,
+        "repeat": 0
+      },
+      "success": {
+        "start": 48,
+        "end": 52,
+        "frameRate": 10,
+        "repeat": 0
+      }
+    }
+  },
+  "supplier": {
+    "file": "supplier.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "idle": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 4,
+        "repeat": -1
+      },
+      "walk": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "talk": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "deliver": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 6,
+        "repeat": -1
+      }
+    }
+  },
+  "customer-1": {
+    "file": "customer-1.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "walk": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 5,
+        "end": 8,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 10,
+        "end": 13,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 15,
+        "end": 18,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "success": {
+        "start": 20,
+        "end": 24,
+        "frameRate": 10,
+        "repeat": 0
+      }
+    }
+  },
+  "customer-2": {
+    "file": "customer-2.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "walk": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 5,
+        "end": 8,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 10,
+        "end": 13,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 15,
+        "end": 18,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "success": {
+        "start": 20,
+        "end": 24,
+        "frameRate": 10,
+        "repeat": 0
+      }
+    }
+  },
+  "customer-3": {
+    "file": "customer-3.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "walk": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 5,
+        "end": 8,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 10,
+        "end": 13,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 15,
+        "end": 18,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "success": {
+        "start": 20,
+        "end": 24,
+        "frameRate": 10,
+        "repeat": 0
+      }
+    }
+  },
+  "customer-4": {
+    "file": "customer-4.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "walk": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 5,
+        "end": 8,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 10,
+        "end": 13,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 15,
+        "end": 18,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "success": {
+        "start": 20,
+        "end": 24,
+        "frameRate": 10,
+        "repeat": 0
+      }
+    }
+  },
+  "kitchen-objects": {
+    "file": "kitchen-objects.png",
+    "frameWidth": 64,
+    "frameHeight": 96,
+    "animations": {
+      "fridge-open": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "trash-delete": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "stove-cooking": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      }
+    },
+    "frames": {
+      "crate-full": 12,
+      "crate-empty": 13,
+      "table": 14,
+      "shelf": 15
+    }
+  },
+  "ingredients": {
+    "file": "ingredients.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "frames": {
+      "chicken": 0,
+      "ground-beef": 1,
+      "picanha": 2,
+      "shrimp": 3,
+      "lettuce": 4,
+      "tomato": 5,
+      "onion": 6,
+      "potato": 7,
+      "lime": 8,
+      "garlic": 9,
+      "saffron": 10,
+      "paprika": 11
+    }
+  },
+  "dishes": {
+    "file": "dishes.png",
+    "frameWidth": 32,
+    "frameHeight": 24,
+    "frames": {
+      "steak-and-fries": 0,
+      "lime-juice": 1,
+      "shrimp-moqueca": 2,
+      "caprese-salad": 3,
+      "craft-burger": 4
+    }
+  },
+  "ui-icons": {
+    "file": "ui-icons.png",
+    "frameWidth": 16,
+    "frameHeight": 16,
+    "frames": {
+      "star-empty": 0,
+      "star-half": 1,
+      "star-full": 2
+    }
+  },
+  "waiter": {
+    "file": "waiter.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "idle": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "carry": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 10,
+        "repeat": -1
+      },
+      "deliver": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": 0
+      },
+      "return": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 10,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-1": {
+    "file": "seated-customer-1.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-2": {
+    "file": "seated-customer-2.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-3": {
+    "file": "seated-customer-3.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-4": {
+    "file": "seated-customer-4.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-5": {
+    "file": "seated-customer-5.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-6": {
+    "file": "seated-customer-6.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-7": {
+    "file": "seated-customer-7.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "tables": {
+    "file": "tables.png",
+    "frameWidth": 32,
+    "frameHeight": 28,
+    "frames": {
+      "day-1": 0,
+      "day-2": 1,
+      "day-4": 2
+    }
+  },
+  "table-numbers": {
+    "file": "table-numbers.png",
+    "frameWidth": 8,
+    "frameHeight": 8,
+    "frames": {
+      "table-1": 0,
+      "table-2": 1,
+      "table-3": 2,
+      "table-4": 3
+    }
+  },
+  "empty-chair": {
+    "file": "empty-chair.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frames": {
+      "empty-chair": 0
+    }
+  },
+  "dishes-small": {
+    "file": "dishes-small.png",
+    "frameWidth": 24,
+    "frameHeight": 18,
+    "frames": {
+      "steak-and-fries": 0,
+      "lime-juice": 1,
+      "shrimp-moqueca": 2,
+      "caprese-salad": 3,
+      "craft-burger": 4
+    }
+  },
+  "order-icons": {
+    "file": "order-icons.png",
+    "frameWidth": 12,
+    "frameHeight": 12,
+    "frames": {
+      "steak-and-fries": 0,
+      "lime-juice": 1,
+      "shrimp-moqueca": 2,
+      "caprese-salad": 3,
+      "craft-burger": 4
+    }
+  },
+  "order-bubbles": {
+    "file": "order-bubbles.png",
+    "frameWidth": 20,
+    "frameHeight": 22,
+    "frames": {
+      "normal": 0,
+      "vip": 1
+    }
+  },
+  "patience-faces": {
+    "file": "patience-faces.png",
+    "frameWidth": 12,
+    "frameHeight": 12,
+    "frames": {
+      "eating": 0,
+      "calm": 1,
+      "waiting": 2,
+      "angry": 3
+    }
+  },
+  "patience-bars": {
+    "file": "patience-bars.png",
+    "frameWidth": 36,
+    "frameHeight": 8,
+    "frames": {
+      "track": 0,
+      "eating": 1,
+      "calm": 2,
+      "waiting": 3,
+      "angry": 4
+    }
+  },
+  "customer-5": {
+    "file": "customer-5.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "walk": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 5,
+        "end": 8,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 10,
+        "end": 13,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 15,
+        "end": 18,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "success": {
+        "start": 20,
+        "end": 24,
+        "frameRate": 10,
+        "repeat": 0
+      }
+    }
+  },
+  "customer-6": {
+    "file": "customer-6.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "walk": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 5,
+        "end": 8,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 10,
+        "end": 13,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 15,
+        "end": 18,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "success": {
+        "start": 20,
+        "end": 24,
+        "frameRate": 10,
+        "repeat": 0
+      }
+    }
+  },
+  "customer-7": {
+    "file": "customer-7.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "walk": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 5,
+        "end": 8,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 10,
+        "end": 13,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 15,
+        "end": 18,
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "success": {
+        "start": 20,
+        "end": 24,
+        "frameRate": 10,
+        "repeat": 0
+      }
+    }
+  }
+}

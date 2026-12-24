@@ -37,7 +37,7 @@ Ao final do jogo, o jogador deverá ser capaz de:
 ## 3. Game Loop (Ciclo Básico de Jogabilidade)
 
 1. O jogador inicia uma fase (um "Dia de Trabalho").
-2. Um ajudante (personagem NPC) apresenta o contexto e a missão em forma de narrativa.
+2. Um balão de diálogo, fixo no topo da tela e sempre visível, apresenta o contexto e a missão em forma de narrativa.
 3. O jogador escreve um comando SQL no editor.
 4. O jogador executa (`Executar` / Enter) o comando.
 5. O motor avalia a consulta contra o banco de dados do jogo.
@@ -210,7 +210,6 @@ CREATE TABLE receitas (
 | Personagem | Papel |
 |---|---|
 | **Chefe (jogador)** | Protagonista controlado pelo jogador; executa as ações SQL. |
-| **Ajudante** | NPC que introduz as missões e dá contexto narrativo/dicas. |
 | **Clientes** | Entidades que pressionam por velocidade (paciência) e geram os pedidos. |
 | **Fornecedor** (Dia 3) | Personagem que entrega ingredientes e motiva as missões de escrita. |
 

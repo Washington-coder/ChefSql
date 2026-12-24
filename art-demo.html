@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chef SQL · Demonstração da arte</title>
+  </head>
+  <body>
+    <main class="art-demo">
+      <h1>Demonstração da arte</h1>
+      <div id="scene"></div>
+      <section aria-label="Cenário">
+        <h2>Cenário</h2>
+        <div id="day-buttons" class="art-demo__buttons"></div>
+      </section>
+      <section aria-label="Animações do chef">
+        <h2>Animações do chef</h2>
+        <div id="chef-buttons" class="art-demo__buttons"></div>
+      </section>
+      <section aria-label="Salão">
+        <h2>Salão</h2>
+        <div class="art-demo__buttons">
+          <button id="deliver-button" type="button" class="pixel-button">
+            Entregar na mesa 3 (Dias 2 e 4)
+          </button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/demo/artDemo.ts"></script>
+  </body>
+</html>
