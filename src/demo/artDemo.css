@@ -1,5 +1,6 @@
 .art-demo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   width: min(1488px, 100%);
   margin: 0 auto;
@@ -22,14 +23,68 @@
   font-size: 12px;
 }
 
-.art-demo canvas {
+.art-demo canvas,
+.art-demo img {
   display: block;
   max-width: 100%;
   image-rendering: pixelated;
+}
+
+/* O Phaser fixa a altura no próprio elemento; sem isto, a cena fica espremida em telas menores. */
+.art-demo #scene canvas {
+  height: auto !important;
 }
 
 .art-demo__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.art-demo .art-demo__buttons--small .pixel-button {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.55rem;
+}
+
+.art-demo .pixel-button[aria-pressed='true'] {
+  background: var(--color-gold);
+  color: var(--color-bg-deep);
+}
+
+.art-demo__gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.art-demo__card {
+  display: grid;
+  gap: 6px;
+  align-content: end;
+  justify-items: center;
+  min-width: 180px;
+  margin: 0;
+  padding: 16px;
+  font-size: 0.78rem;
+  color: var(--color-text-dim);
+}
+
+.art-demo__card strong {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.art-demo__card--full {
+  flex-basis: 100%;
+  justify-items: start;
+  overflow-x: auto;
+}
+
+.art-demo .art-demo__card--full canvas {
+  max-width: none;
+}
+
+.art-demo__concept {
+  width: min(678px, 100%);
 }

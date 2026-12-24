@@ -1,10 +1,10 @@
 import type { Scene } from 'phaser'
 
-const SPRITES_URL = '/assets/sprites'
+export const SPRITES_URL = '/assets/sprites'
 const SCENES_URL = '/assets/scenes'
 const MANIFEST_KEY = 'sprites-manifest'
 
-interface SpriteAnimation {
+export interface SpriteAnimation {
   start: number
   end: number
   frameRate: number
@@ -12,7 +12,7 @@ interface SpriteAnimation {
   repeat: number
 }
 
-interface SpriteSheet {
+export interface SpriteSheet {
   file: string
   frameWidth: number
   frameHeight: number

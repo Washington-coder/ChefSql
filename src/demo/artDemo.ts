@@ -23,6 +23,8 @@ import {
 } from '../game/scene/sceneLayout'
 import '../styles/global.css'
 import './artDemo.css'
+import { showConceptArt } from './conceptArt'
+import { startSpriteGallery } from './spriteGallery'
 
 type CustomerMood = 'calm' | 'waiting' | 'angry' | 'eating'
 
@@ -255,3 +257,16 @@ for (const { label, animation } of CHEF_ACTIONS) {
 document
   .getElementById('deliver-button')
   ?.addEventListener('click', () => getDemoScene().deliverDish())
+
+const sheetButtons = document.getElementById('sheet-buttons')
+const gallery = document.getElementById('sprite-gallery')
+if (sheetButtons !== null && gallery !== null) {
+  startSpriteGallery(sheetButtons, gallery).catch(() => {
+    gallery.textContent = 'Não foi possível ler o sprites.json. Confira se ele é um JSON válido.'
+  })
+}
+
+const conceptArt = document.getElementById('concept-art')
+if (conceptArt !== null) {
+  showConceptArt(conceptArt)
+}

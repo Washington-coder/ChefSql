@@ -118,6 +118,7 @@
 - [ ] Animar `INNER JOIN` → linha de montagem conecta pedidos e receitas
 - [ ] Animar erro → personagem dá de ombros / leve shake
 - [ ] Sprites/tilesets/fontes em `public/assets/sprites`, `public/assets/tilesets` (sprites, fonte e cenários prontos em imagem inteira, ver [`docs/art-guide.md`](docs/art-guide.md); tilesets pendentes)
+- [x] Página `art-demo.html`, só em desenvolvimento, para testar cena, sprites, animações e artes conceituais, com validação automática dos arquivos de arte
 - [ ] Lazy-load do Phaser e do sql.js se o bundle inicial ficar grande
 - [ ] Manter 60 fps na cena sem re-render do React por frame
 

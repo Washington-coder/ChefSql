@@ -81,6 +81,7 @@ src/
       animations.ts
       sceneEvents.ts       # contrato de eventos entre o jogo e a cena
       artAssets.ts         # carrega sprites e cenários e registra as animações
+      artFiles.test.ts     # confere os arquivos de public/assets contra o sprites.json
       sceneLayout.ts       # posições e ordem de desenho da cena
     storage/
       progressStorage.ts   # leitura/escrita no localStorage (único ponto de acesso)
