@@ -116,7 +116,7 @@
 - [ ] Animar `UPDATE` → chefe reetiqueta/organiza itens
 - [ ] Animar `INNER JOIN` → linha de montagem conecta pedidos e receitas
 - [ ] Animar erro → personagem dá de ombros / leve shake
-- [ ] Sprites/tilesets/fontes em `public/assets/sprites`, `public/assets/tilesets`
+- [ ] Sprites/tilesets/fontes em `public/assets/sprites`, `public/assets/tilesets` (sprites e fonte feitos; tilesets pendentes)
 - [ ] Lazy-load do Phaser e do sql.js se o bundle inicial ficar grande
 - [ ] Manter 60 fps na cena sem re-render do React por frame
 
