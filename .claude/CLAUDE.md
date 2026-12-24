@@ -34,6 +34,7 @@ Só então atualize o `TASKS.md`:
 ## Commit e push
 
 - Faça commit e push direto na `main`, sem criar branch nem pull request. O dono do projeto decidiu isso em 24/12/2026, e a autorização vale para as próximas sessões.
+- Se uma branch chegar a existir, apague-a logo depois do merge, no computador (`git branch -d`) e no GitHub (`git push origin --delete`). Confira antes se ela está inteira na `main`; se o `-d` recusar, não force com `-D`.
 - Só envie trabalho que esteja Done, conforme a seção acima.
 - Um assunto por commit, no formato descrito no `AGENTS.md`.
 - Arquivo que você não criou e que não faz parte da tarefa fica fora do commit. Avise que ele existe.
