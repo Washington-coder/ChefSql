@@ -63,11 +63,11 @@ O garçom e os clientes sentados olham para a direita. Para olharem para a esque
 
 | Folha             | Quadro (pixels) | Conteúdo                                                                                     |
 | ----------------- | --------------- | -------------------------------------------------------------------------------------------- |
-| `dishes`          | 32×24           | Os 5 pratos, em tamanho grande, para a bancada                                               |
+| `dishes`          | 32×24           | Os 18 pratos dos quatro dias, em tamanho grande, para a bancada                              |
 | `dishes-small`    | 24×18           | Os mesmos pratos, para a mesa e a bandeja                                                    |
 | `ingredients`     | 16×16           | Os 12 ingredientes do Dia 1                                                                  |
 | `tables`          | 32×28           | A mesa de cada dia: `day-1`, `day-2`, `day-4`                                                |
-| `table-numbers`   | 8×8             | Números `table-1` a `table-4`                                                                |
+| `table-numbers`   | 8×8             | Números `table-1` a `table-12`                                                               |
 | `empty-chair`     | 64×64           | Cadeira vazia, para mesas com um cliente só                                                  |
 | `order-bubbles`   | 20×22           | Balão do pedido: `normal` (branco) e `vip` (dourado)                                         |
 | `order-icons`     | 12×12           | Ícone simples de cada prato, para dentro do balão                                            |
@@ -76,7 +76,7 @@ O garçom e os clientes sentados olham para a direita. Para olharem para a esque
 | `kitchen-objects` | 64×96           | Animações `fridge-open`, `trash-delete` e `stove-cooking`, além de caixas, mesa e prateleira |
 | `ui-icons`        | 16×16           | Estrela vazia, metade e cheia                                                                |
 
-Os pratos usam os mesmos nomes em todas as folhas: `steak-and-fries`, `lime-juice`, `shrimp-moqueca`, `caprese-salad` e `craft-burger`.
+Os pratos usam os mesmos nomes em todas as folhas, como `steak-and-fries` e `craft-burger`. O arquivo [`dishSprites.ts`](../src/game/scene/dishSprites.ts) liga o nome do prato no banco ao nome do desenho. Um prato novo em um pedido precisa entrar nas três folhas e nesse arquivo.
 
 ## 4. Como usar no jogo
 
@@ -192,15 +192,13 @@ As cores da interface já estão em [`src/styles/global.css`](../src/styles/glob
 
 ## 7. O que ainda falta
 
-- Desenhar os pratos dos outros dias. Hoje só existem os 5 do Dia 1.
-  - **Dia 2:** Frango grelhado, Filé ao molho, Camarão ao alho e Salada da casa.
-  - **Dia 3:** Omelete de ervas, Frango com legumes, Linguiça acebolada e Purê da casa.
-  - **Dia 4:** Salmão ao limão, Risoto de açafrão, Filé trufado, Pato com laranja, Lagosta grelhada, Batata rústica e Aspargos na brasa.
+- Desenhar Batata rústica e Aspargos na brasa, se algum pedido passar a usá-los. Hoje ninguém pede esses pratos.
 - Desenhar os ingredientes que não aparecem no Dia 1: Filé mignon, Cogumelo, Manjericão, Pimenta-do-reino, Linguiça, Peixe branco, Ovo caipira, Cenoura, Salsinha, Cebolinha, Orégano, Salmão, Lagosta, Pato, Aspargo, Laranja, Limão-siciliano, Trufa negra e Alecrim.
-- Decidir como mostrar mais de 4 mesas. A cena comporta 4, mas o banco do Dia 2 tem 12, o do Dia 3 tem 5 e o do Dia 4 tem 6.
-- Escolher como mostrar várias tabelas na parte de baixo da tela.
-- Criar a cena de verdade (`KitchenScene`) e ligá-la à tela de jogo. Hoje só a demonstração usa a arte.
-- Refazer a tela de jogo com o balão da missão no topo e o editor embaixo, como em [`main-screen.png`](concept-art/game-screen/main-screen.png).
+
+A tela de jogo já usa a arte, com a [`KitchenScene`](../src/game/scene/KitchenScene.ts):
+
+- A cena mostra até 4 mesas (2 no quiosque). As outras aparecem em uma lista abaixo dela e ocupam o lugar de quem já comeu.
+- As tabelas ficam em abas, com o mapa como padrão e até duas abertas lado a lado.
 
 ## 8. Se algo der errado
 

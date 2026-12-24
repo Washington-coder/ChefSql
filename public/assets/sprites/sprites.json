@@ -298,7 +298,20 @@
       "lime-juice": 1,
       "shrimp-moqueca": 2,
       "caprese-salad": 3,
-      "craft-burger": 4
+      "craft-burger": 4,
+      "grilled-chicken": 5,
+      "filet-in-sauce": 6,
+      "garlic-shrimp": 7,
+      "house-salad": 8,
+      "herb-omelet": 9,
+      "chicken-with-vegetables": 10,
+      "sausage-with-onions": 11,
+      "house-puree": 12,
+      "lemon-salmon": 13,
+      "saffron-risotto": 14,
+      "truffled-filet": 15,
+      "duck-with-orange": 16,
+      "grilled-lobster": 17
     }
   },
   "ui-icons": {
@@ -619,7 +632,15 @@
       "table-1": 0,
       "table-2": 1,
       "table-3": 2,
-      "table-4": 3
+      "table-4": 3,
+      "table-5": 4,
+      "table-6": 5,
+      "table-7": 6,
+      "table-8": 7,
+      "table-9": 8,
+      "table-10": 9,
+      "table-11": 10,
+      "table-12": 11
     }
   },
   "empty-chair": {
@@ -639,7 +660,20 @@
       "lime-juice": 1,
       "shrimp-moqueca": 2,
       "caprese-salad": 3,
-      "craft-burger": 4
+      "craft-burger": 4,
+      "grilled-chicken": 5,
+      "filet-in-sauce": 6,
+      "garlic-shrimp": 7,
+      "house-salad": 8,
+      "herb-omelet": 9,
+      "chicken-with-vegetables": 10,
+      "sausage-with-onions": 11,
+      "house-puree": 12,
+      "lemon-salmon": 13,
+      "saffron-risotto": 14,
+      "truffled-filet": 15,
+      "duck-with-orange": 16,
+      "grilled-lobster": 17
     }
   },
   "order-icons": {
@@ -651,7 +685,20 @@
       "lime-juice": 1,
       "shrimp-moqueca": 2,
       "caprese-salad": 3,
-      "craft-burger": 4
+      "craft-burger": 4,
+      "grilled-chicken": 5,
+      "filet-in-sauce": 6,
+      "garlic-shrimp": 7,
+      "house-salad": 8,
+      "herb-omelet": 9,
+      "chicken-with-vegetables": 10,
+      "sausage-with-onions": 11,
+      "house-puree": 12,
+      "lemon-salmon": 13,
+      "saffron-risotto": 14,
+      "truffled-filet": 15,
+      "duck-with-orange": 16,
+      "grilled-lobster": 17
     }
   },
   "order-bubbles": {
