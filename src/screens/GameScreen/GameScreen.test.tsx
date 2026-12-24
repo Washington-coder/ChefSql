@@ -33,6 +33,7 @@ const mockDatabase: GameDatabase = {
       },
     }
   }),
+  attemptQuery: vi.fn(),
   getTableOverviews: vi.fn((): TableOverview[] => [
     {
       name: 'geladeira',

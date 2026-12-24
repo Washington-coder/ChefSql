@@ -27,8 +27,14 @@ export interface TableOverview {
   sampleRows: CellValue[][]
 }
 
+export interface QueryAttempt {
+  outcome: SqlOutcome
+  wereChangesKept: boolean
+}
+
 export interface GameDatabase {
   runQuery: (sql: string) => SqlOutcome
+  attemptQuery: (sql: string, shouldKeepChanges: () => boolean) => QueryAttempt
   getTableOverviews: (sampleLimit?: number) => TableOverview[]
   close: () => void
 }
@@ -136,6 +142,31 @@ export function createGameDatabase(seedSql: string): Promise<GameDatabase> {
       }
     }
 
+    // Executa o SQL e desfaz as alterações, a menos que shouldKeepChanges aprove o novo estado.
+    function attemptQuery(sql: string, shouldKeepChanges: () => boolean): QueryAttempt {
+      let wereChangesKept = false
+      db.run('BEGIN')
+      try {
+        const outcome = runQuery(sql)
+        wereChangesKept = outcome.status === 'success' && shouldKeepChanges()
+        return { outcome, wereChangesKept }
+      } finally {
+        if (wereChangesKept) {
+          db.run('COMMIT')
+        } else {
+          rollback()
+        }
+      }
+    }
+
+    function rollback() {
+      try {
+        db.run('ROLLBACK')
+      } catch {
+        // Um "INSERT OR ROLLBACK" do jogador que falha já encerra a transação por conta própria.
+      }
+    }
+
     function getTableOverviews(sampleLimit = 5): TableOverview[] {
       const tableResults = db.exec(
         "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
@@ -158,6 +189,7 @@ export function createGameDatabase(seedSql: string): Promise<GameDatabase> {
 
     return {
       runQuery,
+      attemptQuery,
       getTableOverviews,
       close: () => db.close(),
     }

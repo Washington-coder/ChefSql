@@ -55,6 +55,7 @@ src/
       sqlDatabase.ts       # wrapper do sql.js: criar banco, executar query, reset
       evaluator.ts         # compara a query do jogador com o objetivo da missão
       evaluator.test.ts
+      sqlText.ts           # separa os comandos do texto SQL, sem comentários e aspas
       queryGuard.ts        # bloqueia comandos que o jogador não pode executar (DROP, PRAGMA...)
       commandDetector.ts   # identifica o tipo de comando (SELECT, DELETE...) para animações
     levels/                # conteúdo do jogo (dados, não lógica)

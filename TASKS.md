@@ -46,13 +46,13 @@
 
 ## 4. Motor de avaliação (spec §5.1, §15)
 
-- [ ] Criar `evaluator.ts` — comparar query do jogador com consulta de referência (colunas/aliases normalizados)
-- [ ] Suportar validação por estado do banco para missões de mutação (`INSERT`/`UPDATE`/`DELETE`)
-- [ ] Exigir `ORDER BY` somente quando a missão pedir ordem
+- [x] Criar `evaluator.ts` — comparar query do jogador com consulta de referência (colunas/aliases normalizados)
+- [x] Suportar validação por estado do banco para missões de mutação (`INSERT`/`UPDATE`/`DELETE`)
+- [x] Exigir `ORDER BY` somente quando a missão pedir ordem
 - [x] Converter erros de SQL em mensagens amigáveis em português (nunca derrubar a tela)
-- [ ] Criar `commandDetector.ts` — identificar tipo de comando (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `JOIN`) para animações
-- [ ] Testes do avaliador: acerto, erro de sintaxe, resultado errado, ordem relevante vs. irrelevante, mutações
-- [ ] Testes do `commandDetector` para cada tipo de comando
+- [x] Criar `commandDetector.ts` — identificar tipo de comando (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `JOIN`) para animações
+- [x] Testes do avaliador: acerto, erro de sintaxe, resultado errado, ordem relevante vs. irrelevante, mutações
+- [x] Testes do `commandDetector` para cada tipo de comando
 
 ## 5. Seleção de Fase / Mapa da Carreira (spec §8)
 
