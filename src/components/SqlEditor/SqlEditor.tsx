@@ -1,5 +1,7 @@
-import { useRef, type ChangeEvent, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useRef, type ChangeEvent, type KeyboardEvent } from 'react'
+import SqlSuggestions from './SqlSuggestions'
 import { tokenizeSql } from './sqlSyntax'
+import { getSuggestionId, SUGGESTIONS_ID, useSqlAutocomplete } from './useSqlAutocomplete'
 import './SqlEditor.css'
 
 interface SqlEditorProps {
@@ -7,6 +9,14 @@ interface SqlEditorProps {
   value: string
   onChange: (value: string) => void
   placeholder?: string
+}
+
+function renderHighlightedSql(sql: string) {
+  return tokenizeSql(sql).map((token, index) => (
+    <span key={index} className={token.type === 'plain' ? undefined : `sql-token--${token.type}`}>
+      {token.value}
+    </span>
+  ))
 }
 
 function SqlEditor({
@@ -17,11 +27,31 @@ function SqlEditor({
 }: SqlEditorProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const highlightRef = useRef<HTMLPreElement>(null)
+  const typedCommandRef = useRef<HTMLSpanElement>(null)
+  const suggestionsRef = useRef<HTMLUListElement>(null)
 
-  const tokens = tokenizeSql(value)
+  const autocomplete = useSqlAutocomplete(value, onChange, inputRef)
+  const { completion, activeIndex } = autocomplete
+  const typedStart = completion?.start ?? value.length
+  const typedEnd = completion?.end ?? value.length
+
+  // O textarea não informa onde o cursor está na tela, mas a camada de destaque tem o mesmo texto.
+  function placeSuggestions() {
+    const typedCommand = typedCommandRef.current
+    const suggestions = suggestionsRef.current
+    if (typedCommand === null || suggestions === null) {
+      return
+    }
+    const scrollTop = inputRef.current?.scrollTop ?? 0
+    suggestions.style.setProperty('--typed-left', `${typedCommand.offsetLeft}px`)
+    suggestions.style.top = `${typedCommand.offsetTop + typedCommand.offsetHeight - scrollTop}px`
+  }
+
+  useLayoutEffect(placeSuggestions)
 
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
     onChange(event.target.value)
+    autocomplete.open(event.target.selectionStart)
   }
 
   function handleScroll() {
@@ -32,6 +62,7 @@ function SqlEditor({
     }
     highlight.scrollTop = input.scrollTop
     highlight.scrollLeft = input.scrollLeft
+    placeSuggestions()
   }
 
   function handleSubmit() {
@@ -49,8 +80,11 @@ function SqlEditor({
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
       event.preventDefault()
+      autocomplete.close()
       handleSubmit()
+      return
     }
+    autocomplete.handleKeyDown(event)
   }
 
   return (
@@ -59,19 +93,18 @@ function SqlEditor({
         <label className="sql-editor__label" htmlFor="sql-editor-input">
           Editor SQL
         </label>
-        <span className="sql-editor__hint">Ctrl+Enter para confirmar</span>
+        <span className="sql-editor__hint" role="status">
+          {completion === null ? 'Ctrl+Enter para confirmar' : 'Tab completa · Esc fecha'}
+        </span>
       </div>
       <div className="sql-editor__body">
         <pre ref={highlightRef} className="sql-editor__highlight" aria-hidden="true">
           <code>
-            {tokens.map((token, index) => (
-              <span
-                key={index}
-                className={token.type === 'plain' ? undefined : `sql-token--${token.type}`}
-              >
-                {token.value}
-              </span>
-            ))}
+            {renderHighlightedSql(value.slice(0, typedStart))}
+            <span ref={typedCommandRef}>
+              {renderHighlightedSql(value.slice(typedStart, typedEnd))}
+            </span>
+            {renderHighlightedSql(value.slice(typedEnd))}
             {'\n'}
           </code>
         </pre>
@@ -83,12 +116,25 @@ function SqlEditor({
           onChange={handleChange}
           onScroll={handleScroll}
           onKeyDown={handleKeyDown}
+          onSelect={(event) => autocomplete.closeIfCursorMoved(event.currentTarget.selectionEnd)}
+          onBlur={autocomplete.close}
+          aria-autocomplete="list"
+          aria-controls={completion === null ? undefined : SUGGESTIONS_ID}
+          aria-activedescendant={activeIndex === null ? undefined : getSuggestionId(activeIndex)}
           placeholder={placeholder}
           spellCheck={false}
           autoCapitalize="off"
           autoComplete="off"
           autoCorrect="off"
         />
+        {completion === null ? null : (
+          <SqlSuggestions
+            listRef={suggestionsRef}
+            suggestions={completion.suggestions}
+            activeIndex={activeIndex}
+            onChoose={autocomplete.choose}
+          />
+        )}
       </div>
       <div className="sql-editor__actions">
         <button type="button" className="pixel-button" onClick={handleClear}>

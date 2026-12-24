@@ -78,6 +78,36 @@
   opacity: 0.65;
 }
 
+.sql-editor__suggestions {
+  --suggestions-width: 11rem;
+  position: absolute;
+  left: min(var(--typed-left, 0px), calc(100% - var(--suggestions-width) - 1rem));
+  z-index: 1;
+  width: var(--suggestions-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 3px solid var(--color-border-dark);
+  background: var(--color-panel-light);
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+.sql-editor__suggestion {
+  padding: 0 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.sql-editor__suggestion:hover {
+  background: var(--color-border);
+}
+
+.sql-editor__suggestion[aria-selected='true'] {
+  background: var(--color-gold);
+  color: var(--color-bg-deep);
+}
+
 .sql-editor__actions {
   display: flex;
   gap: 0.8rem;
