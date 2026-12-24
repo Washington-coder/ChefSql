@@ -1,7 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App'
+// Vem antes do App para que o CSS dos componentes possa ajustar as classes globais.
 import './styles/global.css'
+import App from './App'
 
 const rootElement = document.getElementById('root')
 

@@ -40,7 +40,7 @@ function TitleScreen({ onPlay, onSandbox }: TitleScreenProps) {
         <span />
       </div>
 
-      <section className="title-screen__panel">
+      <section className="pixel-panel title-screen__panel">
         <p className="title-screen__kicker">Bem-vindo ao</p>
         <h1 className="title-screen__logo" aria-label="Chef SQL">
           <span className="title-screen__logo-chef">CHEF</span>
@@ -67,7 +67,7 @@ function TitleScreen({ onPlay, onSandbox }: TitleScreenProps) {
       {isCreditsOpen ? (
         <div className="title-screen__overlay">
           <div
-            className="title-screen__dialog"
+            className="pixel-panel title-screen__dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="credits-title"

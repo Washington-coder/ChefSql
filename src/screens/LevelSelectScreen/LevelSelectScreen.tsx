@@ -49,7 +49,7 @@ function LevelSelectScreen({ onBack, onSelectDay }: LevelSelectScreenProps) {
           <button
             key={day.id}
             type="button"
-            className="level-select-screen__card"
+            className="pixel-panel level-select-screen__card"
             onClick={() => onSelectDay(day.id)}
           >
             <span className="level-select-screen__card-day">Dia {day.id}</span>

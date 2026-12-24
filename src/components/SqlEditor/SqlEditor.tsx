@@ -54,7 +54,7 @@ function SqlEditor({
   }
 
   return (
-    <section className="sql-editor" aria-label="Editor de SQL">
+    <section className="pixel-panel sql-editor" aria-label="Editor de SQL">
       <div className="sql-editor__header">
         <label className="sql-editor__label" htmlFor="sql-editor-input">
           Editor SQL

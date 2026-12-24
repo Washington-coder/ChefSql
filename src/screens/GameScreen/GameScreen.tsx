@@ -100,7 +100,7 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
           </div>
         ) : (
           <>
-            <section className="game-screen__panel" aria-label="Cardápio do banco">
+            <section className="pixel-panel game-screen__panel" aria-label="Cardápio do banco">
               <h2 className="game-screen__panel-title">Cardápio do banco</h2>
               <div className="game-screen__schema">
                 {loadState.tables.map((table) => (
@@ -120,7 +120,7 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
               </div>
             </section>
 
-            <section className="game-screen__panel" aria-label="Exemplos">
+            <section className="pixel-panel game-screen__panel" aria-label="Exemplos">
               <h2 className="game-screen__panel-title">Exemplos para testar</h2>
               <div className="game-screen__examples">
                 <p className="game-screen__example-group">Funcionam</p>
@@ -152,7 +152,7 @@ function GameScreen({ dayId, onExit }: GameScreenProps) {
               </div>
             </section>
 
-            <section className="game-screen__panel" aria-label="Resultado">
+            <section className="pixel-panel game-screen__panel" aria-label="Resultado">
               <h2 className="game-screen__panel-title">Resultado</h2>
               {outcome === null ? (
                 <p className="game-screen__hint">
