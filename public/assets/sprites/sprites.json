@@ -313,5 +313,295 @@
       "patience-waiting": 4,
       "patience-angry": 5
     }
+  },
+  "waiter": {
+    "file": "waiter.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "idle": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "carry": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 10,
+        "repeat": -1
+      },
+      "deliver": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": 0
+      },
+      "return": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 10,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-1": {
+    "file": "seated-customer-1.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-2": {
+    "file": "seated-customer-2.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-3": {
+    "file": "seated-customer-3.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-4": {
+    "file": "seated-customer-4.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-5": {
+    "file": "seated-customer-5.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-6": {
+    "file": "seated-customer-6.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
+  },
+  "seated-customer-7": {
+    "file": "seated-customer-7.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "animations": {
+      "calm": {
+        "start": 0,
+        "end": 3,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "waiting": {
+        "start": 4,
+        "end": 7,
+        "frameRate": 3,
+        "repeat": -1
+      },
+      "angry": {
+        "start": 8,
+        "end": 11,
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "eating": {
+        "start": 12,
+        "end": 15,
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "served": {
+        "start": 16,
+        "end": 19,
+        "frameRate": 7,
+        "repeat": -1
+      }
+    }
   }
 }
