@@ -12,7 +12,13 @@ Você precisa do [Node.js](https://nodejs.org) 22.12 ou mais novo e do Git insta
 4. Ligue o servidor local: `npm run dev`.
 5. Abra <http://localhost:5173/art-demo.html> no navegador.
 
-A página de demonstração mostra a cena montada. Os botões trocam o dia, tocam cada animação do chef e fazem o garçom entregar um prato. Para repetir a entrega, clique de novo em "Dia 2".
+A página de demonstração tem três partes:
+
+- **Cena montada:** os botões trocam o dia, tocam cada animação do chef e fazem o garçom entregar um prato. Para repetir a entrega, clique de novo em "Dia 2".
+- **Galeria de sprites:** mostra tudo o que está no `sprites.json`. Escolha uma folha para ver cada animação tocando, cada desenho com seu nome e a folha inteira com os quadros numerados. Clique em uma animação para vê-la do começo. Cada folha tem um link próprio, como <http://localhost:5173/art-demo.html#waiter>.
+- **Artes conceituais:** mostra as imagens de `docs/concept-art`.
+
+A galeria e as artes conceituais são automáticas: uma arte nova aparece sem mexer no código.
 
 Essa página existe só para testes. Ela não entra na versão publicada do jogo (`npm run build`).
 
@@ -33,7 +39,8 @@ O arquivo `sprites.json` diz ao jogo o tamanho dos quadros de cada folha e onde 
 | [`public/assets/fonts`](../public/assets/fonts)                     | A fonte Press Start 2P                                    |
 | [`src/game/scene/artAssets.ts`](../src/game/scene/artAssets.ts)     | Código que carrega a arte e registra as animações         |
 | [`src/game/scene/sceneLayout.ts`](../src/game/scene/sceneLayout.ts) | Posição de cada elemento e quem aparece na frente de quem |
-| [`src/demo/artDemo.ts`](../src/demo/artDemo.ts)                     | A demonstração, um exemplo completo para copiar           |
+| [`src/demo/artDemo.ts`](../src/demo/artDemo.ts)                     | A cena da demonstração, um exemplo completo para copiar   |
+| [`src/demo/spriteGallery.ts`](../src/demo/spriteGallery.ts)         | A galeria de sprites da demonstração                      |
 | [`docs/concept-art`](concept-art)                                   | Artes conceituais: mostram como a tela deve ficar         |
 
 As artes conceituais são só referência. O jogo usa apenas o que está em `public/assets`.
@@ -149,7 +156,20 @@ bar.setCrop(0, 0, Math.round(bar.width * patience), bar.height)
 2. Desenhe sem mudar o tamanho dos quadros. Os pés dos personagens ficam 2 pixels acima da borda de baixo.
 3. Salve com o mesmo nome em `public/assets/sprites`.
 4. Se criou uma folha ou mudou a quantidade de quadros, atualize o `sprites.json`.
-5. Confira na página de demonstração.
+5. Rode `npm test`. Ele avisa se falta um arquivo ou registro, se a imagem não tem transparência, se os quadros não cabem na folha e se um cenário não tem 480×162.
+6. Confira na página de demonstração.
+
+### Como fazer isso com o Claude Code
+
+O projeto tem uma skill, um roteiro que o Claude Code segue, para incorporar arte. No Claude Code, digite `/add-art`, o caminho da imagem e o que ela é:
+
+```text
+/add-art C:\Users\voce\Downloads\polvo.png polvo cozinheiro, 6 quadros acenando
+```
+
+Ele prepara a imagem, registra no `sprites.json`, roda a validação, atualiza este guia e devolve o link da demonstração. A skill para aí: ela não liga a arte às telas do jogo e pede sua confirmação antes do commit. O roteiro fica em [`.claude/skills/add-art/SKILL.md`](../.claude/skills/add-art/SKILL.md).
+
+Se `/add-art` não aparecer na lista, abra uma sessão nova do Claude Code na pasta do projeto.
 
 ## 6. O que foi decidido no visual
 
@@ -172,6 +192,12 @@ As cores da interface já estão em [`src/styles/global.css`](../src/styles/glob
 
 ## 7. O que ainda falta
 
+- Desenhar os pratos dos outros dias. Hoje só existem os 5 do Dia 1.
+  - **Dia 2:** Frango grelhado, Filé ao molho, Camarão ao alho e Salada da casa.
+  - **Dia 3:** Omelete de ervas, Frango com legumes, Linguiça acebolada e Purê da casa.
+  - **Dia 4:** Salmão ao limão, Risoto de açafrão, Filé trufado, Pato com laranja, Lagosta grelhada, Batata rústica e Aspargos na brasa.
+- Desenhar os ingredientes que não aparecem no Dia 1: Filé mignon, Cogumelo, Manjericão, Pimenta-do-reino, Linguiça, Peixe branco, Ovo caipira, Cenoura, Salsinha, Cebolinha, Orégano, Salmão, Lagosta, Pato, Aspargo, Laranja, Limão-siciliano, Trufa negra e Alecrim.
+- Decidir como mostrar mais de 4 mesas. A cena comporta 4, mas o banco do Dia 2 tem 12, o do Dia 3 tem 5 e o do Dia 4 tem 6.
 - Escolher como mostrar várias tabelas na parte de baixo da tela.
 - Criar a cena de verdade (`KitchenScene`) e ligá-la à tela de jogo. Hoje só a demonstração usa a arte.
 - Refazer a tela de jogo com o balão da missão no topo e o editor embaixo, como em [`main-screen.png`](concept-art/game-screen/main-screen.png).

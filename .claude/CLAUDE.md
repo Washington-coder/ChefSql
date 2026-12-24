@@ -8,6 +8,7 @@ O `AGENTS.md` importado acima traz as regras do projeto e continua sendo o lugar
 
 - Localize a tarefa em `TASKS.md` e leia a seção de `specifications.md` indicada entre parênteses.
 - Se a tarefa mexe em interface, siga o padrão visual consolidado, descrito em `.claude/rules/ui.md`. Tela nova deve parecer parte do mesmo jogo.
+- Para incorporar ou trocar arte (sprite, animação, cenário, ícone, arte conceitual), use a skill `add-art`. A arte nova aparece primeiro em `http://localhost:5173/art-demo.html` e só entra nas telas do jogo quando isso for pedido.
 
 ## Quando uma tarefa está pronta (Done)
 
