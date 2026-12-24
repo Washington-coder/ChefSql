@@ -20,14 +20,16 @@ INSERT INTO clientes (id, mesa, status,    numero_pessoas, horario_chegada) VALU
   (1, 1, 'esperando', 2, '19:05'),
   (2, 2, 'comendo',   4, '18:50'),
   (3, 3, 'irritado',  1, '18:10'),
-  (4, 4, 'esperando', 3, '19:12');
+  (4, 4, 'esperando', 3, '19:12'),
+  (5, 5, 'esperando', 1, '19:18');
 
 INSERT INTO pedidos (id, mesa_id, prato_pedido,          prioridade) VALUES
   (1, 1, 'Filé com fritas',         'normal'),
   (2, 1, 'Suco de limão',           'normal'),
   (3, 2, 'Moqueca de camarão',      'VIP'),
   (4, 3, 'Salada caprese',          'normal'),
-  (5, 4, 'Hambúrguer artesanal',    'normal');
+  (5, 4, 'Hambúrguer artesanal',    'normal'),
+  (6, 5, 'Moqueca de camarão',      'normal');
 
 INSERT INTO receitas (id, nome_prato,           ingrediente_necessario, quantidade_necessaria) VALUES
   (1,  'Filé com fritas',        'Picanha',        1),

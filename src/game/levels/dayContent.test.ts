@@ -1,10 +1,8 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createGameDatabase, type CellValue, type GameDatabase } from '../engine/sqlDatabase'
-import { DAY_CONTENT, type DayId } from './dayContent'
-import { ERROR_EXAMPLES } from './exampleQueries'
-
-const DAY_IDS: DayId[] = [1, 2, 3, 4]
+import { DAY_CONTENT, DAY_IDS } from './dayContent'
+import { ERROR_EXAMPLES, RECIPE_EXAMPLES } from './exampleQueries'
 
 let database: GameDatabase
 
@@ -68,6 +66,14 @@ describe.each(DAY_IDS)('day %i content', (dayId) => {
     if (outcome.status === 'success') {
       expect(outcome.result.rowCount).toBeGreaterThan(0)
     }
+  })
+
+  it('lets the player invent a recipe with the sandbox examples', () => {
+    const [createDish, orderDish, checkStock] = RECIPE_EXAMPLES
+
+    expect(database.runQuery(createDish.sql).status).toBe('success')
+    expect(database.runQuery(orderDish.sql).status).toBe('success')
+    expect(selectRows(checkStock.sql).filter(([dish]) => dish === 'Batata do chef')).toHaveLength(2)
   })
 
   it.each(ERROR_EXAMPLES)('fails on purpose with "$label"', ({ sql }) => {

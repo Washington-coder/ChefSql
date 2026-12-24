@@ -176,32 +176,39 @@ CREATE TABLE receitas (
 
 ## 6. Progressão (Missões / Dias)
 
+Cada dia tem 4 missões. Cada missão cumprida serve pelo menos uma mesa, e a última termina de servir o salão.
+
 ### Dia 1 — Abertura (quiosque de rua)
 - **Foco:** `SELECT`, `WHERE`, `LIMIT`, `ORDER BY`.
-- **Missões exemplo:**
+- **Missões:**
   1. "Liste todos os ingredientes da geladeira."
-  2. "Encontre os ingredientes que estão para vencer nos próximos 3 dias."
-  3. "Mostre os 3 ingredientes mais caros."
+  2. "Mostre só a quantidade do ingrediente Tomate."
+  3. "Encontre os ingredientes que vencem em até 3 dias."
+  4. "Mostre os 3 ingredientes mais caros."
 
 ### Dia 2 — Horário de Pico (restaurante médio)
 - **Foco:** `COUNT`, `SUM`, `GROUP BY`.
-- **Missões exemplo:**
-  1. "Conte quantas pessoas estão no salão."
-  2. "Identifique quantos clientes estão irritados."
+- **Missões:**
+  1. "Conte quantas mesas estão irritadas."
+  2. "Some quantas pessoas estão no restaurante."
   3. "Agrupe os clientes por status."
+  4. "Mostre quantas vezes cada prato foi pedido."
 
 ### Dia 3 — Fornecedor (estoque)
 - **Foco:** `INSERT`, `UPDATE`, `DELETE`.
-- **Missões exemplo:**
-  1. "Registre a chegada de novos ingredientes." (`INSERT`)
-  2. "Atualize a quantidade de um item após o uso." (`UPDATE`)
-  3. "Remova todos os itens vencidos." (`DELETE`)
+- **Missões:**
+  1. "Registre a chegada de um ingrediente novo." (`INSERT`)
+  2. "Some a entrega ao estoque de batatas." (`UPDATE`)
+  3. "Atualize a quantidade de ovos após o uso." (`UPDATE`)
+  4. "Remova todos os itens vencidos." (`DELETE`)
 
 ### Dia 4 — Banquete / Chefão Final (restaurante sofisticado)
 - **Foco:** `INNER JOIN`.
-- **Missões exemplo:**
-  1. "Cruze os pedidos com as receitas para descobrir quais ingredientes são necessários."
-  2. "Liste os pratos pedidos e seus ingredientes."
+- **Missões:**
+  1. "Liste os pratos pedidos e seus ingredientes."
+  2. "Descubra os ingredientes dos pratos da mesa 4."
+  3. "Cruze clientes e pedidos para achar os pedidos VIP."
+  4. "Some a quantidade de cada ingrediente para todos os pedidos." (`INNER JOIN` + `GROUP BY`)
 
 ---
 
