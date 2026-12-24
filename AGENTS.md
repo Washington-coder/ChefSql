@@ -51,6 +51,7 @@ src/
   main.tsx                 # bootstrap do React
   App.tsx                  # roteamento entre telas (title, level select, game, result, sandbox)
   game/
+    config.ts              # tempos, pontos e penalidades (balanceamento)
     engine/                # núcleo puro — NÃO importa React nem Phaser
       sqlDatabase.ts       # wrapper do sql.js: criar banco, executar query, reset
       evaluator.ts         # compara a query do jogador com o objetivo da missão
@@ -64,8 +65,10 @@ src/
         examples.ts        # consultas de exemplo do dia
         missions.ts        # definição das missões do dia
       day2/ ...
-      dayContent.ts        # reúne seed e exemplos de cada dia; é daqui que as telas leem
-      exampleQueries.ts    # tipo dos exemplos e os exemplos de erro, comuns a todos os dias
+      mission.ts           # tipo das missões
+      missions.test.ts     # respostas certas e erradas de cada missão
+      dayContent.ts        # reúne título, seed, exemplos e missões; é daqui que as telas leem
+      exampleQueries.ts    # tipo dos exemplos e os exemplos do sandbox comuns a todos os dias
       schema.sql           # CREATE TABLE das 4 tabelas do jogo
     scoring/
       scoring.ts           # cálculo de pontos e estrelas (funções puras)
@@ -73,12 +76,18 @@ src/
     patience/
       patience.ts          # regras da barra de paciência (funções puras)
       patience.test.ts
+      service.ts           # quem é servido e quem aparece na cena (funções puras)
     store/                 # stores do Zustand (orquestram engine + scoring + patience)
-      gameStore.ts
-      progressStore.ts
+      gameStore.ts         # a partida atual: missão, clientes, envios e resultado
+      progressStore.ts     # dias concluídos e melhor pontuação
+      customerQueries.ts   # liga os clientes do jogo à tabela `clientes`
+      tableChanges.ts      # descobre a linha que o comando do jogador mudou
     scene/                 # Phaser: cenas, sprites, animações
-      KitchenScene.ts
-      animations.ts
+      kitchenGame.ts       # cria o Phaser; é carregado sob demanda pelo KitchenStage
+      KitchenScene.ts      # chef, garçom, fornecedor e entregas
+      TableGroup.ts        # uma mesa: clientes, prato, paciência e pedido
+      animations.ts        # partículas e efeitos de movimento
+      dishSprites.ts       # liga o nome de cada prato ao desenho dele
       sceneEvents.ts       # contrato de eventos entre o jogo e a cena
       artAssets.ts         # carrega sprites e cenários e registra as animações
       artFiles.test.ts     # confere os arquivos de public/assets contra o sprites.json
@@ -90,9 +99,14 @@ src/
       SqlEditor.tsx
       SqlEditor.test.tsx
     DataTable/
+    DataTabs/              # abas: mapa, tabelas (até duas abertas) e resultado
+    TableMap/              # mapa das tabelas com a cardinalidade
+    QueryResult/           # resultado, erro de SQL ou resposta errada
+    KitchenStage/          # moldura React da cena do Phaser
     PatienceBar/
     MissionPanel/
     HintButton/
+    StarRating/
   screens/                 # telas completas, compostas de componentes
     TitleScreen/
     LevelSelectScreen/

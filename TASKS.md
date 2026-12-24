@@ -56,99 +56,99 @@
 
 ## 5. Seleção de Fase / Mapa da Carreira (spec §8)
 
-- [ ] Implementar tela com os dias desbloqueados sequencialmente (tela com os 4 dias feita; falta o bloqueio sequencial)
-- [ ] Exibir estrelas conquistadas por dia
-- [ ] Persistir desbloqueio e estrelas (ver seção 12)
+- [x] Implementar tela com os dias desbloqueados sequencialmente
+- [x] Exibir estrelas conquistadas por dia
+- [x] Persistir desbloqueio e estrelas (ver seção 12)
 
 ## 6. Tela de Jogo (spec §9)
 
-- [ ] Montar layout vertical: cena 2D no topo, contexto da missão, área de dados, editor SQL (dados e editor feitos; faltam cena e contexto da missão)
-- [ ] Componente `MissionPanel` — texto da missão atual
-- [ ] Componente `DataTable` — exibir tabelas do banco e resultado da última query (linha destacada em vermelho quando cliente irritado) (tabelas e resultado feitos; falta o destaque vermelho)
-- [ ] Componente `SqlEditor` — editor com destaque de sintaxe, botão "Executar" e histórico de consultas (destaque e botão feitos, com o rótulo "Confirmar"; falta o histórico)
+- [x] Montar layout vertical: cena 2D no topo, contexto da missão, área de dados, editor SQL
+- [x] Componente `MissionPanel` — texto da missão atual
+- [x] Componente `DataTable` — exibir tabelas do banco e resultado da última query (linha destacada em vermelho quando cliente irritado)
+- [x] Componente `SqlEditor` — editor com destaque de sintaxe, botão "Executar" e histórico de consultas
 - [x] Atalho de teclado `Ctrl+Enter` para executar a query
 - [x] Auto-complete no `SqlEditor` — ao começar a digitar um comando, mostrar sugestões dos possíveis comandos que o jogador está procurando (RF11)
-- [ ] Feedback visual imediato de acerto (animação de sucesso) e erro (mensagem amigável, sem penalidade dura) (erro feito; falta a animação de acerto)
+- [x] Feedback visual imediato de acerto (animação de sucesso) e erro (mensagem amigável, sem penalidade dura)
 
 ## 7. Barra de Paciência (spec §5.2, §5.7, RF04)
 
-- [ ] Implementar `patience.ts` (funções puras) — transição `esperando` → `comendo` → `irritado`
-- [ ] Componente `PatienceBar` ligado a cada mesa de cliente
-- [ ] Pausar timers quando a aba perder o foco ou o jogo estiver pausado
-- [ ] Testes do módulo de paciência (transição no tempo correto, timers falsos)
-- [ ] Clientes irritados reduzem a pontuação máxima da fase (mas não travam o progresso)
+- [x] Implementar `patience.ts` (funções puras) — transição `esperando` → `comendo` → `irritado`
+- [x] Componente `PatienceBar` ligado a cada mesa de cliente
+- [x] Pausar timers quando a aba perder o foco ou o jogo estiver pausado
+- [x] Testes do módulo de paciência (transição no tempo correto, timers falsos)
+- [x] Clientes irritados reduzem a pontuação máxima da fase (mas não travam o progresso)
 
 ## 8. Sistema de Avaliação dos Clientes (spec §5.7)
 
-- [ ] Cada cliente sai do restaurante dando avaliação de 0 a 5 estrelas (baseada no tempo de espera)
-- [ ] Exibir média das avaliações dos NPCs ao final de cada fase
+- [x] Cada cliente sai do restaurante dando avaliação de 0 a 5 estrelas (baseada no tempo de espera)
+- [x] Exibir média das avaliações dos NPCs ao final de cada fase
 
 ## 9. Pontuação e Estrelas (spec §5.5, RF06)
 
-- [ ] Implementar `scoring.ts` (funções puras) — pontos por acerto, bônus por velocidade e eficiência (menos tentativas)
-- [ ] Penalidade leve por cliente irritado e por uso de dicas
-- [ ] Estrelas por fase (1 a 3) baseadas na pontuação final
-- [ ] Testes do scoring: casos-limite (0 pontos, pontuação máxima), bônus e penalidades
+- [x] Implementar `scoring.ts` (funções puras) — pontos por acerto, bônus por velocidade e eficiência (menos tentativas)
+- [x] Penalidade leve por cliente irritado e por uso de dicas
+- [x] Estrelas por fase (1 a 3) baseadas na pontuação final
+- [x] Testes do scoring: casos-limite (0 pontos, pontuação máxima), bônus e penalidades
 
 ## 10. Sistema de Dicas (spec §5.6, RF07)
 
-- [ ] Componente `HintButton` — dica contextual gradual (array de dicas ordenadas)
-- [ ] Registrar uso de dica para reduzir a pontuação
+- [x] Componente `HintButton` — dica contextual gradual (array de dicas ordenadas)
+- [x] Registrar uso de dica para reduzir a pontuação
 
 ## 11. Sandbox (spec §5.4, RF08)
 
-- [ ] Implementar modo livre — qualquer consulta, sem timer, sem pontuação, sem missões
-- [ ] Exibir tabelas do banco para exploração
+- [x] Implementar modo livre — qualquer consulta, sem timer, sem pontuação, sem missões
+- [x] Exibir tabelas do banco para exploração
 
 ## 12. Persistência de progresso (spec §10, RF10)
 
-- [ ] Criar `progressStorage.ts` — único ponto de acesso ao `localStorage`
-- [ ] Salvar/carregar: dias desbloqueados, estrelas conquistadas, avaliações
-- [ ] Testes do storage: dados corrompidos ou ausentes
+- [x] Criar `progressStorage.ts` — único ponto de acesso ao `localStorage`
+- [x] Salvar/carregar: dias desbloqueados, estrelas conquistadas, avaliações
+- [x] Testes do storage: dados corrompidos ou ausentes
 
 ## 13. Cena 2D (Phaser) e Animações (spec §5.3, §16)
 
-- [ ] Integrar Phaser com React (instância única, destruir no unmount, cuidado com StrictMode)
-- [ ] Criar `KitchenScene.ts` (pixel art, `pixelArt: true`, escala inteira)
-- [ ] Definir contrato de eventos em `sceneEvents.ts` (`queryExecuted`, `missionCompleted`, `queryFailed`)
-- [ ] Animar `SELECT` → chefe abre a geladeira
-- [ ] Animar `DELETE` → chefe joga itens no lixo
-- [ ] Animar `INSERT` → chefe guarda caixas nas prateleiras
-- [ ] Animar `UPDATE` → chefe reetiqueta/organiza itens
-- [ ] Animar `INNER JOIN` → linha de montagem conecta pedidos e receitas
-- [ ] Animar erro → personagem dá de ombros / leve shake
+- [x] Integrar Phaser com React (instância única, destruir no unmount, cuidado com StrictMode)
+- [x] Criar `KitchenScene.ts` (pixel art, `pixelArt: true`, escala inteira)
+- [x] Definir contrato de eventos em `sceneEvents.ts` (`queryExecuted`, `missionCompleted`, `queryFailed`)
+- [x] Animar `SELECT` → chefe abre a geladeira
+- [x] Animar `DELETE` → chefe joga itens no lixo
+- [x] Animar `INSERT` → chefe guarda caixas nas prateleiras
+- [x] Animar `UPDATE` → chefe reetiqueta/organiza itens
+- [x] Animar `INNER JOIN` → linha de montagem conecta pedidos e receitas
+- [x] Animar erro → personagem dá de ombros / leve shake
 - [ ] Sprites/tilesets/fontes em `public/assets/sprites`, `public/assets/tilesets` (sprites, fonte e cenários prontos em imagem inteira, ver [`docs/art-guide.md`](docs/art-guide.md); tilesets pendentes)
 - [x] Página `art-demo.html`, só em desenvolvimento, para testar cena, sprites, animações e artes conceituais, com validação automática dos arquivos de arte
-- [ ] Lazy-load do Phaser e do sql.js se o bundle inicial ficar grande
-- [ ] Manter 60 fps na cena sem re-render do React por frame
+- [x] Lazy-load do Phaser e do sql.js se o bundle inicial ficar grande
+- [x] Manter 60 fps na cena sem re-render do React por frame
 
 ## 14. Conteúdo — Dias e Missões (spec §6, §7)
 
-- [ ] **Dia 1 — Quiosque** (`SELECT`, `WHERE`, `LIMIT`, `ORDER BY`): listar ingredientes, validades próximas, 3 ingredientes mais caros
-- [ ] **Dia 2 — Horário de Pico** (`COUNT`, `SUM`, `GROUP BY`): contar pessoas no salão, clientes irritados, agrupar por status
-- [ ] **Dia 3 — Fornecedor** (`INSERT`, `UPDATE`, `DELETE`): registrar ingredientes, atualizar quantidades, remover vencidos
-- [ ] **Dia 4 — Banquete** (`INNER JOIN`): cruzar pedidos com receitas, listar pratos e ingredientes
-- [ ] Teste de cada missão de cada dia: solução de referência é aceita pelo avaliador contra o seed
-- [ ] Personagens: contexto narrativo no balão fixo do topo (e Fornecedor no Dia 3)
+- [x] **Dia 1 — Quiosque** (`SELECT`, `WHERE`, `LIMIT`, `ORDER BY`): listar ingredientes, validades próximas, 3 ingredientes mais caros
+- [x] **Dia 2 — Horário de Pico** (`COUNT`, `SUM`, `GROUP BY`): contar pessoas no salão, clientes irritados, agrupar por status
+- [x] **Dia 3 — Fornecedor** (`INSERT`, `UPDATE`, `DELETE`): registrar ingredientes, atualizar quantidades, remover vencidos
+- [x] **Dia 4 — Banquete** (`INNER JOIN`): cruzar pedidos com receitas, listar pratos e ingredientes
+- [x] Teste de cada missão de cada dia: solução de referência é aceita pelo avaliador contra o seed
+- [x] Personagens: contexto narrativo no balão fixo do topo (e Fornecedor no Dia 3)
 
 ## 15. Tela de Resultado do Dia (spec §8, §5.7)
 
-- [ ] Exibir pontuação, estrelas (1 a 3) e média de avaliação (0 a 5)
-- [ ] Resumo de acertos/erros
-- [ ] Botão "Próximo Dia"
+- [x] Exibir pontuação, estrelas (1 a 3) e média de avaliação (0 a 5)
+- [x] Resumo de acertos/erros
+- [x] Botão "Próximo Dia"
 
 ## 16. Testes e Qualidade (spec §17, AGENTS.md "Critérios de pronto")
 
 - [x] Testes da tela de título
-- [ ] Testes dos componentes principais (`SqlEditor`, `DataTable`, `PatienceBar`) (`SqlEditor` e `DataTable` feitos; falta `PatienceBar`)
-- [ ] Cobertura mínima de 80% em `src/game/engine`, `src/game/scoring` e `src/game/patience`
+- [x] Testes dos componentes principais (`SqlEditor`, `DataTable`, `PatienceBar`)
+- [x] Cobertura mínima de 80% em `src/game/engine`, `src/game/scoring` e `src/game/patience`
 - [ ] Bug corrigido sempre acompanhado de teste de regressão
 - [x] Pipeline verde: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build`
-- [ ] Revisar responsividade (desktop e tablet; mobile opcional, RNF03)
-- [ ] Acessibilidade: contraste, navegação por teclado, `aria-label` em botões só com ícone (RNF05)
+- [x] Revisar responsividade (desktop e tablet; mobile opcional, RNF03)
+- [ ] Acessibilidade: contraste, navegação por teclado, `aria-label` em botões só com ícone (RNF05) (teclado, foco visível e leitores de tela feitos; falta revisar o contraste do texto dos botões laranja)
 
 ## 17. Metas do MVP e v2 (spec §18)
 
-- [ ] MVP (v1): dias 1 e 2 completos, motor SQL + avaliador, paciência, animações básicas, sandbox básico, persistência
-- [ ] v2: dias 3 e 4, dicas completas, animações ricas (partículas, tweens), efeitos sonoros (opcional)
+- [x] MVP (v1): dias 1 e 2 completos, motor SQL + avaliador, paciência, animações básicas, sandbox básico, persistência
+- [ ] v2: dias 3 e 4, dicas completas, animações ricas (partículas, tweens), efeitos sonoros (opcional) (tudo feito, menos os efeitos sonoros, que são opcionais)
 - [ ] v3 (futuro): subconsultas, `HAVING`, views, ranking online

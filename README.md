@@ -4,7 +4,7 @@ Jogo de navegador para aprender e praticar SQL. Você é o chefe de cozinha de u
 
 O jogo roda inteiro no navegador, sem backend: o SQL é executado pelo SQLite compilado para WebAssembly (`sql.js`).
 
-> **Em desenvolvimento.** Hoje já dá para abrir os quatro dias, explorar as tabelas e executar consultas. Missões, pontuação, paciência dos clientes, sandbox e a cena animada ainda não foram feitos. O andamento está em [TASKS.md](TASKS.md).
+> Os quatro dias podem ser jogados do início ao fim, com missões, dicas, paciência dos clientes, pontuação e progresso salvo no navegador. O andamento está em [TASKS.md](TASKS.md).
 
 ## Os quatro dias
 
@@ -14,6 +14,16 @@ O jogo roda inteiro no navegador, sem backend: o SQL é executado pelo SQLite co
 | 2   | Horário de pico | `COUNT`, `SUM`, `GROUP BY`             |
 | 3   | Fornecedor      | `INSERT`, `UPDATE`, `DELETE`           |
 | 4   | Banquete        | `INNER JOIN`                           |
+
+## Como se joga
+
+1. O balão no topo conta o que está acontecendo e o que a consulta precisa trazer.
+2. Escreva o SQL no editor e aperte **Executar** (ou `Ctrl+Enter`). As abas ao lado mostram as tabelas e o mapa das ligações entre elas.
+3. Acertou: o garçom leva a comida e a mesa dá uma nota de 0 a 5. Errou: o jogo explica o motivo, e você tenta de novo.
+4. Quem espera demais fica irritado e tira pontos do dia. O tempo para com a pausa, entre as missões e quando a janela perde o foco.
+5. Terminar um dia libera o próximo. No **Sandbox** não há relógio nem missões.
+
+Os tempos e os pontos ficam em [`src/game/config.ts`](src/game/config.ts).
 
 ## Como rodar
 
