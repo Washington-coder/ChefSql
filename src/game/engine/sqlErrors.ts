@@ -27,7 +27,7 @@ const ERROR_MESSAGES: Record<Exclude<SqlErrorCode, 'empty'>, string> = {
   unknown_table:
     'Essa tabela não existe na nossa cozinha. As mesas do banco são: geladeira, clientes, pedidos e receitas.',
   unknown_column:
-    'Essa coluna não existe nessa tabela. Confira o nome no Cardápio do banco ao lado.',
+    'Essa coluna não existe nessa tabela. Abra a tabela nas abas de dados e confira o nome.',
   unknown_function:
     'Essa função não existe no nosso fogão. Confira o nome — o SQLite tem AVG, COUNT, MAX, MIN e SUM.',
   incomplete_input:
