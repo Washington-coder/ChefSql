@@ -251,6 +251,7 @@ A tela principal é dividida verticalmente (de cima para baixo):
 - **RF08** — Modo Sandbox.
 - **RF09** — Progressão sequencial de fases (dias).
 - **RF10** — Persistência de progresso (estrelas, dias desbloqueados) entre sessões.
+- **RF11** — Auto-complete no editor SQL: ao começar a digitar um comando, exibir sugestões dos possíveis comandos que o jogador está procurando.
 
 ---
 

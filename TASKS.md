@@ -67,6 +67,7 @@
 - [ ] Componente `DataTable` — exibir tabelas do banco e resultado da última query (linha destacada em vermelho quando cliente irritado) (tabelas e resultado feitos; falta o destaque vermelho)
 - [ ] Componente `SqlEditor` — editor com destaque de sintaxe, botão "Executar" e histórico de consultas (destaque e botão feitos, com o rótulo "Confirmar"; falta o histórico)
 - [x] Atalho de teclado `Ctrl+Enter` para executar a query
+- [ ] Auto-complete no `SqlEditor` — ao começar a digitar um comando, mostrar sugestões dos possíveis comandos que o jogador está procurando (RF11)
 - [ ] Feedback visual imediato de acerto (animação de sucesso) e erro (mensagem amigável, sem penalidade dura) (erro feito; falta a animação de acerto)
 
 ## 7. Barra de Paciência (spec §5.2, §5.7, RF04)
