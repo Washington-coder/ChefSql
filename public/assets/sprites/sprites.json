@@ -60,43 +60,6 @@
       }
     }
   },
-  "apprentice": {
-    "file": "apprentice.png",
-    "frameWidth": 64,
-    "frameHeight": 64,
-    "animations": {
-      "idle": {
-        "start": 0,
-        "end": 3,
-        "frameRate": 4,
-        "repeat": -1
-      },
-      "walk": {
-        "start": 5,
-        "end": 8,
-        "frameRate": 8,
-        "repeat": -1
-      },
-      "talk": {
-        "start": 10,
-        "end": 13,
-        "frameRate": 6,
-        "repeat": -1
-      },
-      "hint": {
-        "start": 15,
-        "end": 18,
-        "frameRate": 6,
-        "repeat": 0
-      },
-      "success": {
-        "start": 20,
-        "end": 24,
-        "frameRate": 10,
-        "repeat": 0
-      }
-    }
-  },
   "supplier": {
     "file": "supplier.png",
     "frameWidth": 64,
