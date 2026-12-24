@@ -1,12 +1,14 @@
 import initSqlJs, { type SqlJsStatic } from 'sql.js'
 import sqlWasmUrl from './sql-wasm.wasm?url'
 import schemaSql from '../levels/schema.sql?raw'
+import { findBlockedCommand } from './queryGuard'
 import { toFriendlySqlError, type SqlErrorCode } from './sqlErrors'
 
 export const MAX_RESULT_ROWS = 200
 
 export type CellValue = string | number | null
 
+// Em INSERT, UPDATE e DELETE não há colunas, e rowCount é o número de linhas afetadas.
 export interface QueryResult {
   columns: string[]
   rows: CellValue[][]
@@ -30,20 +32,6 @@ export interface GameDatabase {
   getTableOverviews: (sampleLimit?: number) => TableOverview[]
   close: () => void
 }
-
-const BLOCKED_COMMANDS = new Set([
-  'CREATE',
-  'DROP',
-  'ALTER',
-  'ATTACH',
-  'DETACH',
-  'VACUUM',
-  'PRAGMA',
-  'REINDEX',
-  'BEGIN',
-  'COMMIT',
-  'ROLLBACK',
-])
 
 const isNodeEnvironment = typeof window === 'undefined'
 
@@ -70,10 +58,42 @@ export function createGameDatabase(seedSql: string): Promise<GameDatabase> {
     db.run(seedSql)
     db.run('PRAGMA foreign_keys = ON')
 
-    function runQuery(sql: string): SqlOutcome {
-      const trimmedSql = sql.trim()
+    // O SQLite aceita recursão mesmo sem a palavra RECURSIVE. O plano de execução sempre a revela.
+    function hasRecursiveStep(sql: string): boolean {
+      const statements = Array.from(db.iterateStatements(sql), (statement) => statement.getSQL())
+      return statements.some((statement) => {
+        const plan = db.exec(`EXPLAIN QUERY PLAN ${statement}`)
+        return plan[0]?.values.some((row) => row[3] === 'RECURSIVE STEP') ?? false
+      })
+    }
 
-      if (trimmedSql.length === 0) {
+    // Não usa db.exec porque ele descarta consultas sem linhas, que ficariam iguais a uma alteração.
+    function executeStatements(sql: string): QueryResult {
+      let columns: string[] = []
+      let rows: CellValue[][] = []
+      let affectedRows = 0
+
+      for (const statement of db.iterateStatements(sql)) {
+        columns = statement.getColumnNames()
+        rows = []
+        while (statement.step()) {
+          rows.push(statement.get().map(normalizeCell))
+        }
+        if (columns.length === 0) {
+          affectedRows += db.getRowsModified()
+        }
+      }
+
+      return {
+        columns,
+        rows: rows.slice(0, MAX_RESULT_ROWS),
+        rowCount: columns.length === 0 ? affectedRows : rows.length,
+        truncated: rows.length > MAX_RESULT_ROWS,
+      }
+    }
+
+    function runQuery(sql: string): SqlOutcome {
+      if (sql.trim().length === 0) {
         return {
           status: 'error',
           code: 'empty',
@@ -82,52 +102,29 @@ export function createGameDatabase(seedSql: string): Promise<GameDatabase> {
         }
       }
 
-      const firstKeyword = /^\w+/.exec(trimmedSql)?.[0].toUpperCase() ?? ''
-      if (BLOCKED_COMMANDS.has(firstKeyword)) {
+      const blockedCommand = findBlockedCommand(sql)
+      if (blockedCommand !== null) {
         return {
           status: 'error',
           code: 'blocked_command',
           message:
             'Comandos de estrutura (CREATE, DROP, ALTER, PRAGMA...) estão bloqueados: o cardápio da cozinha já está montado.',
-          detail: `Comando "${firstKeyword}" não é permitido.`,
-        }
-      }
-
-      if (/\bWITH\s+RECURSIVE\b/i.test(trimmedSql)) {
-        return {
-          status: 'error',
-          code: 'heavy_query',
-          message:
-            'Essa consulta é pesada demais para a nossa cozinha. Tente uma versão mais enxuta, com filtros ou LIMIT.',
-          detail: 'WITH RECURSIVE não é permitido.',
+          detail: `Comando "${blockedCommand}" não é permitido.`,
         }
       }
 
       try {
-        const results = db.exec(sql)
-        const lastResult = results[results.length - 1]
-
-        if (lastResult === undefined) {
-          const modified = db.getRowsModified()
+        if (/\bWITH\b/i.test(sql) && hasRecursiveStep(sql)) {
           return {
-            status: 'success',
-            result: { columns: [], rows: [], rowCount: modified, truncated: false },
+            status: 'error',
+            code: 'heavy_query',
+            message:
+              'Essa consulta é pesada demais para a nossa cozinha. Tente uma versão mais enxuta, com filtros ou LIMIT.',
+            detail: 'Consultas recursivas (WITH RECURSIVE) não são permitidas.',
           }
         }
 
-        const allRows = lastResult.values.map((row) => row.map(normalizeCell))
-        const truncated = allRows.length > MAX_RESULT_ROWS
-        const rows = truncated ? allRows.slice(0, MAX_RESULT_ROWS) : allRows
-
-        return {
-          status: 'success',
-          result: {
-            columns: lastResult.columns,
-            rows,
-            rowCount: allRows.length,
-            truncated,
-          },
-        }
+        return { status: 'success', result: executeStatements(sql) }
       } catch (error) {
         const friendly = toFriendlySqlError(error)
         return {

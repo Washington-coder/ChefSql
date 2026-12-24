@@ -109,6 +109,66 @@ describe('createGameDatabase', () => {
     }
   })
 
+  it.each([
+    ['after another statement', 'SELECT 1; DROP TABLE receitas'],
+    ['after a block comment', '/* x */ DROP TABLE receitas'],
+    ['after a line comment', '-- x\nDROP TABLE receitas'],
+    ['after a semicolon inside a string', "SELECT ';'; DROP TABLE receitas"],
+  ])('blocks DDL hidden %s and keeps the table', (_, sql) => {
+    const outcome = database?.runQuery(sql)
+
+    expect(outcome).toMatchObject({ status: 'error', code: 'blocked_command' })
+    expect(database?.getTableOverviews().map((table) => table.name)).toContain('receitas')
+  })
+
+  it.each(['SELECT 1; PRAGMA foreign_keys = OFF', 'EXPLAIN PRAGMA foreign_keys = OFF'])(
+    'keeps foreign keys enforced after "%s"',
+    (sql) => {
+      database?.runQuery(sql)
+
+      const insert = database?.runQuery(
+        "INSERT INTO pedidos (id, mesa_id, prato_pedido, prioridade) VALUES (98, 999, 'X', 'normal')",
+      )
+      expect(insert).toMatchObject({ status: 'error', code: 'constraint_foreign_key' })
+    },
+  )
+
+  it.each([
+    [
+      'without the RECURSIVE keyword',
+      'WITH c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c WHERE x < 5) SELECT x FROM c',
+    ],
+    [
+      'inside a subquery',
+      'SELECT * FROM (WITH "c"(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM "c" WHERE x < 5) SELECT x FROM "c")',
+    ],
+    [
+      'after another statement',
+      'SELECT 1; WITH c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c WHERE x < 5) SELECT x FROM c',
+    ],
+  ])('blocks recursion %s', (_, sql) => {
+    expect(database?.runQuery(sql)).toMatchObject({ status: 'error', code: 'heavy_query' })
+  })
+
+  it.each([
+    ['several allowed statements', 'SELECT 1; SELECT 2;', 2],
+    ['a comment before the SELECT', '/* DROP TABLE receitas; */ -- DROP\nSELECT 3', 3],
+    ['blocked words inside a string', "SELECT 'x; DROP TABLE receitas'", 'x; DROP TABLE receitas'],
+    ['a non-recursive CTE', 'WITH c AS (SELECT 4 AS x) SELECT x FROM c', 4],
+  ])('still runs %s', (_, sql, expected) => {
+    expect(database?.runQuery(sql)).toMatchObject({
+      status: 'success',
+      result: { rows: [[expected]] },
+    })
+  })
+
+  it('reports a syntax error in a CTE with a friendly error', () => {
+    expect(database?.runQuery('WITH c AS (SELEC 1) SELECT * FROM c')).toMatchObject({
+      status: 'error',
+      code: 'syntax_error',
+    })
+  })
+
   it('blocks recursive CTEs to avoid freezing the page', () => {
     const outcome = database?.runQuery(
       'WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM cnt) SELECT x FROM cnt',
@@ -181,6 +241,38 @@ describe('createGameDatabase', () => {
     if (update?.status === 'success') {
       expect(update.result.rowCount).toBe(1)
     }
+  })
+
+  it('returns the columns and no rows when a SELECT finds nothing, even after a mutation', () => {
+    database?.runQuery('UPDATE geladeira SET quantidade = quantidade')
+
+    expect(database?.runQuery('SELECT id, ingrediente FROM geladeira WHERE id = -1')).toEqual({
+      status: 'success',
+      result: { columns: ['id', 'ingrediente'], rows: [], rowCount: 0, truncated: false },
+    })
+  })
+
+  it('reports zero modified rows when an UPDATE matches nothing', () => {
+    expect(database?.runQuery('UPDATE geladeira SET quantidade = 0 WHERE id = -1')).toEqual({
+      status: 'success',
+      result: { columns: [], rows: [], rowCount: 0, truncated: false },
+    })
+  })
+
+  it('adds up the rows modified by several statements', () => {
+    expect(
+      database?.runQuery(
+        'UPDATE geladeira SET quantidade = 1 WHERE id IN (1, 2); UPDATE geladeira SET quantidade = 1 WHERE id = 3',
+      ),
+    ).toMatchObject({ status: 'success', result: { columns: [], rowCount: 3 } })
+  })
+
+  it('shows the result of the last statement', () => {
+    expect(
+      database?.runQuery(
+        'UPDATE geladeira SET quantidade = 77 WHERE id = 1; SELECT quantidade FROM geladeira WHERE id = 1',
+      ),
+    ).toMatchObject({ status: 'success', result: { columns: ['quantidade'], rows: [[77]] } })
   })
 
   it('truncates large results to MAX_RESULT_ROWS', () => {
