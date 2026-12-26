@@ -1,4 +1,6 @@
-const DISH_SPRITES: Record<string, string> = {
+import type { DishName } from '../art/dishes'
+
+const DISH_SPRITES: Record<string, DishName> = {
   'Filé com fritas': 'steak-and-fries',
   'Suco de limão': 'lime-juice',
   'Moqueca de camarão': 'shrimp-moqueca',
@@ -19,11 +21,16 @@ const DISH_SPRITES: Record<string, string> = {
   'Lagosta grelhada': 'grilled-lobster',
 }
 
-/** Nome do quadro do prato nas folhas `dishes`, `dishes-small` e `order-icons`. */
-export function getDishSprite(dish: string): string {
-  const sprite = DISH_SPRITES[dish]
+/** Nome do desenho do prato em `DISH_ART`. */
+export function getDishSprite(dish: string): DishName {
+  const sprite = findDishSprite(dish)
   if (sprite === undefined) {
     throw new Error(`Dish "${dish}" has no sprite`)
   }
   return sprite
+}
+
+/** undefined quando o texto não é um prato do jogo. */
+export function findDishSprite(dish: string): DishName | undefined {
+  return Object.hasOwn(DISH_SPRITES, dish) ? DISH_SPRITES[dish] : undefined
 }

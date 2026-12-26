@@ -15,7 +15,7 @@ import {
 } from '../scoring/scoring'
 import { loadCustomers, saveCustomerStatus } from './customerQueries'
 import { useProgressStore } from './progressStore'
-import { findTableChange, type TableChange } from './tableChanges'
+import { findStockChanges, findTableChange, type TableChange } from './tableChanges'
 
 export type GamePhase =
   'loading' | 'loadError' | 'playing' | 'paused' | 'missionCompleted' | 'dayCompleted'
@@ -154,7 +154,12 @@ export const useGameStore = create<GameState>()((set, get) => ({
       ),
     })
     if (evaluation.outcome.status === 'success' && command !== null) {
-      sceneEvents.emit('queryExecuted', { command })
+      sceneEvents.emit('queryExecuted', {
+        command,
+        sql,
+        rows: evaluation.outcome.result.rows,
+        stockChanges: findStockChanges(state.tables, readTables(openDatabase)),
+      })
     }
 
     if (evaluation.isCorrect) {

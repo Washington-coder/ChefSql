@@ -36,7 +36,7 @@ export const DAY_CONTENT: Record<DayId, DayContent> = {
     seedSql: day1SeedSql,
     examples: DAY1_EXAMPLES,
     missions: DAY1_MISSIONS,
-    seatCount: 2,
+    seatCount: 3,
   },
   2: {
     title: 'Horário de Pico',

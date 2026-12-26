@@ -14,7 +14,7 @@ const customers = [
 ]
 
 describe('KitchenStage', () => {
-  const kitchenGame = { setZoom: vi.fn(), destroy: vi.fn() }
+  const kitchenGame = { resize: vi.fn(), destroy: vi.fn() }
 
   beforeEach(() => {
     vi.clearAllMocks()

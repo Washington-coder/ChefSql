@@ -1,4 +1,5 @@
 import type { SqlCommand } from '../engine/commandDetector'
+import type { CellValue } from '../engine/sqlDatabase'
 import type { CustomerMood } from '../patience/patience'
 
 export interface SceneTable {
@@ -12,10 +13,24 @@ export interface SceneTable {
   rating: number | null
 }
 
+/** Um ingrediente que entrou, mudou de quantidade ou saiu da geladeira. */
+export interface StockChange {
+  ingredient: string
+  before: number | null
+  after: number | null
+}
+
 /** Contrato entre o jogo e a cena. A cena só escuta e desenha; ela não decide regras. */
 export interface SceneEventMap {
   /** O jogador rodou um comando válido, certo ou não. */
-  queryExecuted: { command: SqlCommand }
+  queryExecuted: {
+    command: SqlCommand
+    sql: string
+    /** O que a consulta trouxe. Vazio em INSERT, UPDATE e DELETE. */
+    rows: CellValue[][]
+    /** Só o que ficou no banco: uma alteração errada é desfeita e vem vazia. */
+    stockChanges: StockChange[]
+  }
   /** O comando deu erro ou não é o que a missão pediu. */
   queryFailed: null
   /** A missão foi cumprida e estas mesas vão receber a comida. */

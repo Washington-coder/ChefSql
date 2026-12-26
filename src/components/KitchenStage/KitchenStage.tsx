@@ -8,10 +8,9 @@ import {
 import type { DayId } from '../../game/levels/dayContent'
 import type { KitchenGame } from '../../game/scene/kitchenGame'
 import { sceneEvents, type SceneTable } from '../../game/scene/sceneEvents'
-import { SCENE_HEIGHT, SCENE_WIDTH } from '../../game/scene/sceneLayout'
 import PatienceBar from '../PatienceBar/PatienceBar'
 import './KitchenStage.css'
-import { useSceneZoom } from './useSceneZoom'
+import { useSceneSize } from './useSceneSize'
 
 interface KitchenStageProps {
   dayId: DayId
@@ -42,13 +41,13 @@ function KitchenStage({ dayId, customers, seatedIds }: KitchenStageProps) {
   const parentRef = useRef<HTMLDivElement>(null)
   const gameRef = useRef<KitchenGame | null>(null)
   const [hasSceneError, setHasSceneError] = useState(false)
-  const zoom = useSceneZoom()
+  const size = useSceneSize()
   // A cena é criada uma vez por dia; depois disso ela só recebe eventos.
-  const latestRef = useRef({ customers, seatedIds, zoom })
+  const latestRef = useRef({ customers, seatedIds, size })
 
   useEffect(() => {
-    latestRef.current = { customers, seatedIds, zoom }
-  }, [customers, seatedIds, zoom])
+    latestRef.current = { customers, seatedIds, size }
+  }, [customers, seatedIds, size])
 
   useEffect(() => {
     let isCancelled = false
@@ -62,7 +61,7 @@ function KitchenStage({ dayId, customers, seatedIds }: KitchenStageProps) {
         gameRef.current = createKitchenGame({
           parent: parentRef.current,
           day: dayId,
-          zoom: latest.zoom,
+          size: latest.size,
           initialTables: getSeatedTables(latest.customers, latest.seatedIds),
         })
       })
@@ -81,8 +80,8 @@ function KitchenStage({ dayId, customers, seatedIds }: KitchenStageProps) {
   }, [dayId])
 
   useEffect(() => {
-    gameRef.current?.setZoom(zoom)
-  }, [zoom])
+    gameRef.current?.resize(size)
+  }, [size])
 
   useEffect(() => {
     sceneEvents.emit('tablesChanged', { tables: getSeatedTables(customers, seatedIds) })
@@ -98,7 +97,7 @@ function KitchenStage({ dayId, customers, seatedIds }: KitchenStageProps) {
       <div
         ref={parentRef}
         className="kitchen-stage__scene"
-        style={{ width: SCENE_WIDTH * zoom, height: SCENE_HEIGHT * zoom }}
+        style={{ height: size.height / size.pixelRatio }}
         aria-hidden="true"
       >
         {hasSceneError ? (

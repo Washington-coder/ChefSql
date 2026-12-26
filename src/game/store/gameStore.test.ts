@@ -138,8 +138,36 @@ describe('gameStore', () => {
     game().submitQuery('SELECT * FROM geladeira')
     unsubscribes.forEach((unsubscribe) => unsubscribe())
 
-    expect(events).toEqual([{ command: 'select' }, { servedCustomerIds: [3] }])
+    expect(events).toEqual([
+      expect.objectContaining({
+        command: 'select',
+        sql: 'SELECT * FROM geladeira',
+        stockChanges: [],
+      }),
+      { servedCustomerIds: [3] },
+    ])
+    expect(events[0]).toHaveProperty('rows.0.1', 'Frango')
     expect(getDatabaseStatus(3)).toBe('comendo')
+  })
+
+  it('tells the scene what changed in the stock, but only when the answer is right', async () => {
+    const onQuery = vi.fn()
+    const unsubscribe = sceneEvents.on('queryExecuted', onQuery)
+    await game().startDay(3)
+
+    game().submitQuery('DELETE FROM geladeira')
+    game().submitQuery(DAY3_SOLUTIONS[0])
+    unsubscribe()
+
+    expect(onQuery.mock.calls).toMatchObject([
+      [{ command: 'delete', stockChanges: [] }],
+      [
+        {
+          command: 'insert',
+          stockChanges: [{ ingredient: 'Brócolis', before: null, after: 20 }],
+        },
+      ],
+    ])
   })
 
   it('turns waiting customers angry in the database and takes points from the day', async () => {

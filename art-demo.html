@@ -6,35 +6,7 @@
     <title>Chef SQL · Demonstração da arte</title>
   </head>
   <body>
-    <main class="art-demo">
-      <h1>Demonstração da arte</h1>
-      <div id="scene"></div>
-      <section aria-label="Cenário">
-        <h2>Cenário</h2>
-        <div id="day-buttons" class="art-demo__buttons"></div>
-      </section>
-      <section aria-label="Animações do chef">
-        <h2>Animações do chef</h2>
-        <div id="chef-buttons" class="art-demo__buttons"></div>
-      </section>
-      <section aria-label="Salão">
-        <h2>Salão</h2>
-        <div class="art-demo__buttons">
-          <button id="deliver-button" type="button" class="pixel-button">
-            Entregar na mesa 3 (Dias 2 e 4)
-          </button>
-        </div>
-      </section>
-      <section aria-label="Galeria de sprites">
-        <h2>Galeria de sprites</h2>
-        <div id="sheet-buttons" class="art-demo__buttons art-demo__buttons--small"></div>
-        <div id="sprite-gallery" class="art-demo__gallery"></div>
-      </section>
-      <section aria-label="Artes conceituais">
-        <h2>Artes conceituais</h2>
-        <div id="concept-art" class="art-demo__gallery"></div>
-      </section>
-    </main>
-    <script type="module" src="/src/demo/artDemo.ts"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/demo/main.tsx"></script>
   </body>
 </html>

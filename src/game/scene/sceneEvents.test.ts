@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { sceneEvents } from './sceneEvents'
 
+const query = { sql: 'SELECT 1', rows: [[1]], stockChanges: [] }
+
 describe('sceneEvents', () => {
   it('delivers an event only to its listeners, until they unsubscribe', () => {
     const onQuery = vi.fn()
@@ -8,12 +10,12 @@ describe('sceneEvents', () => {
     const unsubscribe = sceneEvents.on('queryExecuted', onQuery)
     const unsubscribeFailure = sceneEvents.on('queryFailed', onFailure)
 
-    sceneEvents.emit('queryExecuted', { command: 'select' })
+    sceneEvents.emit('queryExecuted', { ...query, command: 'select' })
     unsubscribe()
-    sceneEvents.emit('queryExecuted', { command: 'delete' })
+    sceneEvents.emit('queryExecuted', { ...query, command: 'delete' })
     unsubscribeFailure()
 
-    expect(onQuery).toHaveBeenCalledExactlyOnceWith({ command: 'select' })
+    expect(onQuery).toHaveBeenCalledExactlyOnceWith({ ...query, command: 'select' })
     expect(onFailure).not.toHaveBeenCalled()
   })
 })
