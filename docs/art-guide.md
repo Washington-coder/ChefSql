@@ -1,6 +1,6 @@
 # Guia da arte do Chef SQL
 
-Este guia explica o que já foi desenhado, onde está cada arquivo e como usar tudo no jogo. Ele foi escrito para quem nunca colocou sprites em um jogo web.
+Este guia explica como a arte do jogo é feita, onde está cada coisa e como mudar ou criar um desenho. Ele foi escrito para quem está fazendo um jogo web pela primeira vez.
 
 ## 1. Veja a arte funcionando
 
@@ -14,199 +14,131 @@ Você precisa do [Node.js](https://nodejs.org) 22.12 ou mais novo e do Git insta
 
 A página de demonstração tem três partes:
 
-- **Cena montada:** os botões trocam o dia, tocam cada animação do chef e fazem o garçom entregar um prato. Para repetir a entrega, clique de novo em "Dia 2".
-- **Galeria de sprites:** mostra tudo o que está no `sprites.json`. Escolha uma folha para ver cada animação tocando, cada desenho com seu nome e a folha inteira com os quadros numerados. Clique em uma animação para vê-la do começo. Cada folha tem um link próprio, como <http://localhost:5173/art-demo.html#waiter>.
-- **Artes conceituais:** mostra as imagens de `docs/concept-art`.
-
-A galeria e as artes conceituais são automáticas: uma arte nova aparece sem mexer no código.
+- **Cena:** é a mesma cena do jogo, com clientes de exemplo. Os botões trocam o dia e tocam a reação da cozinha a cada comando.
+- **Galeria:** mostra todos os pratos, ingredientes e ícones. Cada grupo tem um link: [`#dishes`](http://localhost:5173/art-demo.html#dishes), [`#foods`](http://localhost:5173/art-demo.html#foods) e [`#icons`](http://localhost:5173/art-demo.html#icons).
+- **Artes conceituais:** mostra as imagens de `docs/concept-art`. São os estudos da primeira versão do visual, guardados como referência.
 
 Essa página existe só para testes. Ela não entra na versão publicada do jogo (`npm run build`).
 
-## 2. Três palavras que você vai encontrar
+## 2. Os desenhos são texto, não imagens
 
-- **Sprite:** um desenho do jogo, como o chef ou um prato.
-- **Folha de sprites (spritesheet):** uma única imagem com vários desenhos do mesmo tamanho, lado a lado. Cada desenho é um **quadro**, contado a partir do zero, da esquerda para a direita e de cima para baixo.
-- **Animação:** uma sequência de quadros mostrados rápido, como em um desenho animado.
+Cada desenho é uma lista de linhas. Cada letra é um pixel, e a letra diz a cor. O ponto é transparente. Este é o tomate:
 
-O arquivo `sprites.json` diz ao jogo o tamanho dos quadros de cada folha e onde começa e termina cada animação. Você não precisa decorar números: usa os nomes.
+```ts
+tomato: [
+  '...G.G...',
+  '..GGGGG..',
+  '.rrrGrrr.',
+  'rrrrrrrrr',
+  // ...
+],
+```
+
+As letras e suas cores estão em `PIXEL_COLORS`, no arquivo [`colors.ts`](../src/game/art/colors.ts). As principais:
+
+| Letra     | Cor                     | Letra     | Cor                    |
+| --------- | ----------------------- | --------- | ---------------------- |
+| `r` / `R` | vermelho claro e escuro | `w` / `W` | branco e sombra        |
+| `g` / `G` | verde claro e escuro    | `y` / `Y` | amarelo claro e escuro |
+| `b` / `B` | dourado claro e escuro  | `m` / `n` | marrom escuro e claro  |
+| `o`       | laranja                 | `v`       | roxo                   |
+| `p`       | rosa                    | `c`       | azul claro             |
+
+Vantagens: não há imagens para baixar, o desenho fica nítido em qualquer tela e mudar um pixel é trocar uma letra.
 
 ## 3. Onde está cada coisa
 
-| Pasta ou arquivo                                                    | O que tem                                                 |
-| ------------------------------------------------------------------- | --------------------------------------------------------- |
-| [`public/assets/sprites`](../public/assets/sprites)                 | Personagens, pratos, mesas, ícones e o `sprites.json`     |
-| [`public/assets/scenes`](../public/assets/scenes)                   | O fundo e a bancada de cada dia                           |
-| [`public/assets/fonts`](../public/assets/fonts)                     | A fonte Press Start 2P                                    |
-| [`src/game/scene/artAssets.ts`](../src/game/scene/artAssets.ts)     | Código que carrega a arte e registra as animações         |
-| [`src/game/scene/sceneLayout.ts`](../src/game/scene/sceneLayout.ts) | Posição de cada elemento e quem aparece na frente de quem |
-| [`src/demo/artDemo.ts`](../src/demo/artDemo.ts)                     | A cena da demonstração, um exemplo completo para copiar   |
-| [`src/demo/spriteGallery.ts`](../src/demo/spriteGallery.ts)         | A galeria de sprites da demonstração                      |
-| [`docs/concept-art`](concept-art)                                   | Artes conceituais: mostram como a tela deve ficar         |
+| Arquivo                                                                 | O que tem                                                        |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [`src/game/art/dishes.ts`](../src/game/art/dishes.ts)                   | Os 18 pratos. O mesmo desenho serve o pedido, a bandeja e a mesa |
+| [`src/game/art/foods.ts`](../src/game/art/foods.ts)                     | Os 32 ingredientes                                               |
+| [`src/game/art/icons.ts`](../src/game/art/icons.ts)                     | Ícones dos comandos, dica, relógio e estrelas                    |
+| [`src/game/art/characters.ts`](../src/game/art/characters.ts)           | Peças do chef, do fornecedor, do garçom e dos clientes           |
+| [`src/game/art/colors.ts`](../src/game/art/colors.ts)                   | Cores das letras, dos humores e de cada dia                      |
+| [`src/game/scene/drawBackdrops.ts`](../src/game/scene/drawBackdrops.ts) | O fundo de cada dia                                              |
+| [`src/game/scene/drawKitchen.ts`](../src/game/scene/drawKitchen.ts)     | Cozinha: geladeira, fogão, panela, lixeira e bancada             |
+| [`src/game/scene/drawPeople.ts`](../src/game/scene/drawPeople.ts)       | Monta os personagens a partir das peças                          |
+| [`src/game/scene/drawObjects.ts`](../src/game/scene/drawObjects.ts)     | Mesa, cadeira, caixa, pedido, paciência e etiqueta de número     |
+| [`src/game/scene/sceneLayout.ts`](../src/game/scene/sceneLayout.ts)     | Posição de cada elemento                                         |
+| [`src/game/scene/chefActions.ts`](../src/game/scene/chefActions.ts)     | Animações de `SELECT`, contas, `GROUP BY`, `JOIN`, erro e acerto |
+| [`src/game/scene/stockActions.ts`](../src/game/scene/stockActions.ts)   | Animações de `INSERT`, `UPDATE` e `DELETE`                       |
+| [`src/game/scene/dishDelivery.ts`](../src/game/scene/dishDelivery.ts)   | O garçom leva o prato até a mesa                                 |
+| [`public/assets/fonts`](../public/assets/fonts)                         | As fontes Jersey 10, Figtree e JetBrains Mono (licença OFL)      |
 
-As artes conceituais são só referência. O jogo usa apenas o que está em `public/assets`.
+## 4. Como mudar ou criar um desenho
 
-### Personagens e suas animações
+### Um prato ou ingrediente
 
-Todos usam quadros de 64×64 pixels. O nome completo de uma animação é `folha/animação`, por exemplo `chef/select`.
+1. Abra `dishes.ts` ou `foods.ts` e copie um desenho parecido.
+2. Dê um nome em inglês, com hífens, e troque as letras. Todas as linhas precisam ter o mesmo tamanho. Pratos têm cerca de 14×10 pixels, e ingredientes, 10×9.
+3. Ligue o nome usado no banco ao desenho, em [`dishSprites.ts`](../src/game/scene/dishSprites.ts) ou [`ingredientSprites.ts`](../src/game/scene/ingredientSprites.ts).
+4. Rode `npm test`. Ele avisa se uma linha tem tamanho diferente, se falta a cor de uma letra ou se algum prato ou ingrediente dos quatro dias ficou sem desenho.
+5. Confira na página de demonstração. O desenho novo já aparece na galeria.
 
-| Folha                                     | Animações                                                                                |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `chef`                                    | `idle`, `walk`, `select`, `insert`, `update`, `delete`, `join`, `error`, `success`       |
-| `waiter` (garçom)                         | `idle`, `carry` (levando), `deliver` (servindo), `return` (voltando com a bandeja vazia) |
-| `seated-customer-1` a `seated-customer-7` | `calm`, `waiting`, `angry`, `eating`, `served` (recebeu o prato)                         |
-| `customer-1` a `customer-7` (em pé)       | `walk`, `waiting`, `eating`, `angry`, `success`                                          |
-| `supplier` (fornecedor)                   | `idle`, `walk`, `talk`, `deliver`                                                        |
+### Uma cor do cenário
 
-O garçom e os clientes sentados olham para a direita. Para olharem para a esquerda, use `setFlipX(true)`.
+Mude `DAY_PALETTES`, em `colors.ts`. Cada dia tem uma cor dominante, e o fundo inteiro usa tons dela.
 
-### Objetos e ícones
+### Uma animação
 
-| Folha             | Quadro (pixels) | Conteúdo                                                                                     |
-| ----------------- | --------------- | -------------------------------------------------------------------------------------------- |
-| `dishes`          | 32×24           | Os 18 pratos dos quatro dias, em tamanho grande, para a bancada                              |
-| `dishes-small`    | 24×18           | Os mesmos pratos, para a mesa e a bandeja                                                    |
-| `ingredients`     | 16×16           | Os 12 ingredientes do Dia 1                                                                  |
-| `tables`          | 32×28           | A mesa de cada dia: `day-1`, `day-2`, `day-4`                                                |
-| `table-numbers`   | 8×8             | Números `table-1` a `table-12`                                                               |
-| `empty-chair`     | 64×64           | Cadeira vazia, para mesas com um cliente só                                                  |
-| `order-bubbles`   | 20×22           | Balão do pedido: `normal` (branco) e `vip` (dourado)                                         |
-| `order-icons`     | 12×12           | Ícone simples de cada prato, para dentro do balão                                            |
-| `patience-faces`  | 12×12           | Rosto: `eating`, `calm`, `waiting`, `angry`                                                  |
-| `patience-bars`   | 36×8            | Barra: `track` (fundo) e o preenchimento `eating`, `calm`, `waiting`, `angry`                |
-| `kitchen-objects` | 64×96           | Animações `fridge-open`, `trash-delete` e `stove-cooking`, além de caixas, mesa e prateleira |
-| `ui-icons`        | 16×16           | Estrela vazia, metade e cheia                                                                |
-
-Os pratos usam os mesmos nomes em todas as folhas, como `steak-and-fries` e `craft-burger`. O arquivo [`dishSprites.ts`](../src/game/scene/dishSprites.ts) liga o nome do prato no banco ao nome do desenho. Um prato novo em um pedido precisa entrar nas três folhas e nesse arquivo.
-
-## 4. Como usar no jogo
-
-O projeto usa o **Phaser**, uma biblioteca que desenha e anima jogos 2D no navegador. Uma tela do Phaser se chama **cena**, e tem dois momentos: `preload()`, que baixa os arquivos, e `create()`, que coloca tudo na tela.
-
-Este é o menor exemplo que funciona:
+As animações são escritas como uma receita, de cima para baixo. `animate` leva um valor até outro no tempo pedido, e `await` espera terminar:
 
 ```ts
-import Phaser from 'phaser'
-import { createArtAnimations, preloadArt } from './artAssets'
-import { CHARACTER_ORIGIN, CHEF_POSITION, DEPTH, SCENE_HEIGHT, SCENE_WIDTH } from './sceneLayout'
-
-class KitchenScene extends Phaser.Scene {
-  preload() {
-    preloadArt(this, 2) // 2 é o número do dia
-  }
-
-  create() {
-    createArtAnimations(this)
-
-    this.add.image(0, 0, 'day-2-background').setOrigin(0).setDepth(DEPTH.background)
-    this.add.image(0, 0, 'day-2-counter').setOrigin(0).setDepth(DEPTH.counter)
-
-    const chef = this.add
-      .sprite(CHEF_POSITION.x, CHEF_POSITION.y, 'chef')
-      .setOrigin(CHARACTER_ORIGIN.x, CHARACTER_ORIGIN.y)
-      .setDepth(DEPTH.chef)
-
-    chef.play('chef/select')
-    chef.once('animationcomplete', () => chef.play('chef/idle'))
-  }
-}
-
-new Phaser.Game({
-  parent: 'scene', // id da <div> onde o jogo aparece
-  width: SCENE_WIDTH,
-  height: SCENE_HEIGHT,
-  zoom: 3,
-  pixelArt: true,
-  scene: KitchenScene,
-})
+await stage.timeline.animate(state, { fridgeOpening: 1 }, 0.35, 'back')
+await stage.toss(item, POT_POSITION.x, POT_POSITION.y, { height: 14, duration: 0.45 })
+stage.shakePot()
 ```
 
-O chef fica atrás da bancada porque o `DEPTH` dele é menor que o dela.
+O último texto é o jeito do movimento: `smooth` começa e termina devagar, `back` passa um pouco do ponto e volta, `spring` balança como uma mola.
 
-### Qual animação tocar em cada momento
-
-| O que aconteceu no jogo       | O que tocar                                                               |
-| ----------------------------- | ------------------------------------------------------------------------- |
-| Nada, o jogador está pensando | `chef/idle`, `waiter/idle` e clientes em `calm` ou `waiting`              |
-| O jogador rodou um comando    | `chef/select`, `insert`, `update`, `delete` ou `join`, conforme o comando |
-| A consulta deu erro           | `chef/error`                                                              |
-| A resposta está certa         | `chef/success`, e depois a entrega do garçom                              |
-| A paciência acabou            | Clientes em `angry`, com rosto e barra `angry`                            |
-
-A entrega completa (pegar, andar, servir e voltar) está pronta no método `deliverDish` de [`src/demo/artDemo.ts`](../src/demo/artDemo.ts).
-
-### Barra de satisfação
-
-Desenhe o `track` e, por cima, o preenchimento cortado na proporção da paciência, que vai de 0 a 1:
-
-```ts
-bar.setCrop(0, 0, Math.round(bar.width * patience), bar.height)
-```
-
-## 5. Regras para a arte continuar bonita
-
-- **Amplie só por números inteiros** (2, 3, 4). Com 2,5, os pixels ficam tortos.
-- **Mantenha `pixelArt: true`.** Sem isso, o desenho fica borrado.
-- **Use as posições na medida original**, de 480×162. O `zoom` amplia tudo junto.
-- **Salve imagens novas em PNG**, com fundo transparente. JPG estraga pixel art.
-- **Não desenhe textos nas imagens.** O balão da missão, o editor SQL e as tabelas devem ser HTML/React, para continuarem nítidos e acessíveis.
-
-### Como trocar ou criar um sprite
-
-1. Abra a folha em um editor de pixel art, como [Piskel](https://www.piskelapp.com) (gratuito) ou Aseprite.
-2. Desenhe sem mudar o tamanho dos quadros. Os pés dos personagens ficam 2 pixels acima da borda de baixo.
-3. Salve com o mesmo nome em `public/assets/sprites`.
-4. Se criou uma folha ou mudou a quantidade de quadros, atualize o `sprites.json`.
-5. Rode `npm test`. Ele avisa se falta um arquivo ou registro, se a imagem não tem transparência, se os quadros não cabem na folha e se um cenário não tem 480×162.
-6. Confira na página de demonstração.
+Um movimento novo toma o lugar do antigo na mesma propriedade, e quem esperava pelo antigo com `await` não continua. Por isso, só use `await` em um movimento que nada mais interrompe.
 
 ### Como fazer isso com o Claude Code
 
-O projeto tem uma skill, um roteiro que o Claude Code segue, para incorporar arte. No Claude Code, digite `/add-art`, o caminho da imagem e o que ela é:
+O projeto tem uma skill, um roteiro que o Claude Code segue, para incorporar arte. Digite `/add-art` e o que você quer, com ou sem uma imagem de referência:
 
 ```text
-/add-art C:\Users\voce\Downloads\polvo.png polvo cozinheiro, 6 quadros acenando
+/add-art um prato novo: pizza de muçarela, com uma fatia separada
 ```
 
-Ele prepara a imagem, registra no `sprites.json`, roda a validação, atualiza este guia e devolve o link da demonstração. A skill para aí: ela não liga a arte às telas do jogo e pede sua confirmação antes do commit. O roteiro fica em [`.claude/skills/add-art/SKILL.md`](../.claude/skills/add-art/SKILL.md).
+Ele desenha, liga o nome do banco, roda a validação, atualiza este guia e devolve o link da demonstração. O roteiro fica em [`.claude/skills/add-art/SKILL.md`](../.claude/skills/add-art/SKILL.md).
 
-Se `/add-art` não aparecer na lista, abra uma sessão nova do Claude Code na pasta do projeto.
+## 5. O que a cozinha faz em cada momento
+
+| O que aconteceu                | O que a cena mostra                                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `SELECT`                       | O chef tira ingredientes da geladeira. Com `WHERE` ou `LIMIT`, só ficam os que a consulta encontrou |
+| `COUNT`, `SUM` e outras contas | Ele aponta mesa por mesa, e o resultado aparece em uma etiqueta quando é um número inteiro          |
+| `GROUP BY`                     | Bolinhas espalhadas se juntam em um monte por grupo                                                 |
+| `INNER JOIN`                   | Um prato e um ingrediente se ligam e viram um só                                                    |
+| `INSERT`                       | No Dia 3, o fornecedor traz a caixa. Nos outros, o chef guarda na geladeira                         |
+| `UPDATE`                       | No Dia 3, a etiqueta vai da quantidade antiga à nova. Nos outros, itens caem sobre o chef           |
+| `DELETE`                       | Os itens apagados voam para a lixeira                                                               |
+| Erro ou resposta errada        | A panela solta fumaça escura, e o chef balança a cabeça                                             |
+| Resposta certa                 | O chef comemora, e o garçom entrega o prato                                                         |
+
+Quem pede menos movimento no sistema operacional vê a cena parada, já no estado final.
 
 ## 6. O que foi decidido no visual
 
-- **Estilo:** pixel art com personagens cabeçudos, de 32×48 pixels dentro do quadro de 64×64.
+- **Estilo:** pixel art minimalista. Sem contorno, com dois tons por peça e só o detalhe necessário para reconhecer.
+- **Cores:** um tom dominante por dia (amarelo, terracota, verde e roxo). A cor forte sobra para comida, pedidos e pessoas.
+- **Movimento:** cada corpo é montado em peças, e cada peça se move sozinha, recalculada a cada quadro da tela.
 - **Chef:** homem de bigode, com avental laranja. É o jogador.
-- **Cena:** restaurante de perfil, com a cozinha atrás da bancada e as mesas encostadas na parede. Os clientes sentam de perfil, um de frente para o outro.
-- **Missão:** um balão fixo no topo da tela, sempre visível. Nenhum personagem apresenta as missões.
-- **Garçom:** pequeno, de boné verde. Ele só entrega a comida.
-- **Informações sobre os clientes:** minimalistas, com um rosto, uma barra fina e um balão com o pedido. Balão dourado significa cliente VIP.
+- **Cena:** restaurante de perfil, com a cozinha atrás da bancada e as mesas encostadas na parede. São 3 mesas no quiosque e 4 nos Dias 2 e 4. As outras esperam em uma lista abaixo da cena.
+- **Missão:** uma faixa clara fixa no topo da tela, com o rosto do chef.
+- **Garçom:** de boné verde. Ele só entrega a comida.
+- **Informações sobre os clientes:** um rosto, uma barra fina e um balão com o pedido. Balão dourado significa cliente VIP.
 - **Mapa das tabelas:** sempre mostra a cardinalidade (1 ou N) de cada ligação.
+- **Escala:** a cena tem no mínimo 320×108 pixels de arte, cresce para os lados e só amplia por números inteiros.
+- **Textos:** missão, editor e tabelas são HTML, para continuarem nítidos e acessíveis.
 
-As cores da interface já estão em [`src/styles/global.css`](../src/styles/global.css). Os estados dos clientes usam estas:
+## 7. Se algo der errado
 
-| Estado    | Cor       |
-| --------- | --------- |
-| Comendo   | `#8cc4ee` |
-| Calmo     | `#8fdc5c` |
-| Esperando | `#ffc94d` |
-| Irritado  | `#ff4f55` |
-
-## 7. O que ainda falta
-
-- Desenhar Batata rústica e Aspargos na brasa, se algum pedido passar a usá-los. Hoje ninguém pede esses pratos.
-- Desenhar os ingredientes que não aparecem no Dia 1: Filé mignon, Cogumelo, Manjericão, Pimenta-do-reino, Linguiça, Peixe branco, Ovo caipira, Cenoura, Salsinha, Cebolinha, Orégano, Salmão, Lagosta, Pato, Aspargo, Laranja, Limão-siciliano, Trufa negra e Alecrim.
-
-A tela de jogo já usa a arte, com a [`KitchenScene`](../src/game/scene/KitchenScene.ts):
-
-- A cena mostra até 4 mesas (2 no quiosque). As outras aparecem em uma lista abaixo dela e ocupam o lugar de quem já comeu.
-- As tabelas ficam em abas, com o mapa como padrão e até duas abertas lado a lado.
-
-## 8. Se algo der errado
-
-| Problema                                 | Causa mais comum                                                                   |
-| ---------------------------------------- | ---------------------------------------------------------------------------------- |
-| Quadrado verde ou preto no lugar da arte | O nome da folha está errado ou o arquivo não está em `public/assets`               |
-| O desenho aparece cortado                | O tamanho do quadro no `sprites.json` não bate com a imagem                        |
-| Tudo borrado                             | Falta `pixelArt: true`, ou o CSS da página está esticando o jogo                   |
-| O chef aparece na frente da bancada      | Falta o `setDepth` com os valores de `DEPTH`                                       |
-| A imagem nova não aparece                | O navegador guardou a antiga: recarregue com `Ctrl+Shift+R`                        |
-| Erro 404 depois de publicar              | O site está em uma subpasta. Os caminhos começam em `/assets`, na raiz do endereço |
+| Problema                                | Causa mais comum                                                                   |
+| --------------------------------------- | ---------------------------------------------------------------------------------- |
+| O desenho sai torto                     | Uma linha tem mais ou menos letras que as outras                                   |
+| Falta um pedaço do desenho              | A letra não existe em `PIXEL_COLORS`                                               |
+| Erro `Dish "..." has no sprite`         | O prato não está em `dishSprites.ts`, ou o nome tem outro acento                   |
+| O chef para de reagir                   | Uma animação espera (`await`) um movimento que outra interrompeu                   |
+| Letras comuns no lugar da fonte do jogo | O site está em uma subpasta. Os caminhos começam em `/assets`, na raiz do endereço |

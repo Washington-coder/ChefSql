@@ -5,7 +5,7 @@
 **Chef SQL** é um jogo de navegador para aprender e praticar SQL. O jogador é um chefe de cozinha que gerencia um restaurante resolvendo missões narrativas com comandos SQL reais (`SELECT`, `WHERE`, `LIMIT`, `ORDER BY`, `COUNT`, `SUM`, `GROUP BY`, `INSERT`, `UPDATE`, `DELETE`, `INNER JOIN`). A progressão é dividida em "Dias de Trabalho" (Dia 1 a Dia 4), do quiosque de rua ao restaurante sofisticado.
 
 - **Especificação funcional completa**: `specifications.md` — é a **fonte da verdade** para regras do jogo, tabelas, missões, telas e critérios de aceitação. Leia antes de implementar qualquer feature.
-- **Visual**: pixel art estilo retro + animações modernas (tweens, partículas, easing suave, squash & stretch).
+- **Visual**: pixel art minimalista (sem contorno, dois tons por peça, uma cor dominante por dia) + animações suaves (tweens, partículas, easing, squash & stretch).
 - **Arquitetura**: SPA 100% client-side, sem backend obrigatório. O SQL roda no navegador via `sql.js` (SQLite em WebAssembly).
 
 ## Stack
@@ -81,17 +81,31 @@ src/
       gameStore.ts         # a partida atual: missão, clientes, envios e resultado
       progressStore.ts     # dias concluídos e melhor pontuação
       customerQueries.ts   # liga os clientes do jogo à tabela `clientes`
-      tableChanges.ts      # descobre a linha que o comando do jogador mudou
-    scene/                 # Phaser: cenas, sprites, animações
+      tableChanges.ts      # descobre a linha e o estoque que o comando do jogador mudou
+    art/                   # desenhos em pixel art, como texto (guia: docs/art-guide.md)
+      pixelArt.ts          # formato dos desenhos
+      colors.ts            # cores das letras, dos humores e de cada dia
+      dishes.ts, foods.ts, icons.ts, characters.ts, digits.ts
+      art.test.ts          # confere tamanho das linhas e cores de cada desenho
+    scene/                 # a cena: estado, animações e desenho. Só KitchenScene e kitchenGame usam o Phaser
       kitchenGame.ts       # cria o Phaser; é carregado sob demanda pelo KitchenStage
-      KitchenScene.ts      # chef, garçom, fornecedor e entregas
-      TableGroup.ts        # uma mesa: clientes, prato, paciência e pedido
-      animations.ts        # partículas e efeitos de movimento
+      KitchenScene.ts      # liga o diretor ao Phaser: eventos, relógio e pintura
+      KitchenDirector.ts   # transforma os eventos do jogo em animações, uma de cada vez
+      queryAnimation.ts    # decide o que encenar a partir do comando e do resultado (função pura)
+      chefActions.ts       # coreografias do chef: SELECT, contas, GROUP BY, JOIN, erro e acerto
+      stockActions.ts      # coreografias do estoque: INSERT, UPDATE e DELETE
+      dishDelivery.ts      # o garçom leva o prato até a mesa
+      SceneStage.ts        # gestos comuns às coreografias: pular, lançar, mexer as mãos
+      motion.ts            # linha do tempo, curvas e oscilações
+      Particles.ts         # brilhos, fumaça e poeira
+      sceneState.ts        # tudo o que a cena mostra, como dados
+      sceneLayout.ts       # posições da cena
+      PixelPainter.ts      # pinta na grade de pixels, no Phaser ou em um canvas comum
+      drawScene.ts, drawBackdrops.ts, drawKitchen.ts, drawObjects.ts, drawPeople.ts
       dishSprites.ts       # liga o nome de cada prato ao desenho dele
+      ingredientSprites.ts # liga o nome de cada ingrediente ao desenho dele
+      sampleTables.ts      # clientes de exemplo para o mapa e a demonstração
       sceneEvents.ts       # contrato de eventos entre o jogo e a cena
-      artAssets.ts         # carrega sprites e cenários e registra as animações
-      artFiles.test.ts     # confere os arquivos de public/assets contra o sprites.json
-      sceneLayout.ts       # posições e ordem de desenho da cena
     storage/
       progressStorage.ts   # leitura/escrita no localStorage (único ponto de acesso)
   components/              # componentes de UI reutilizáveis
@@ -107,6 +121,10 @@ src/
     MissionPanel/
     HintButton/
     StarRating/
+    PixelIcon/             # um desenho de game/art como SVG
+    PixelCanvas/           # um quadro parado da cena em um canvas
+    ChefPortrait/          # o chef da cintura para cima
+    ScenePreview/          # o cenário de um dia, parado
   screens/                 # telas completas, compostas de componentes
     TitleScreen/
     LevelSelectScreen/
@@ -116,7 +134,7 @@ src/
   demo/                    # demonstração da arte (art-demo.html, só em desenvolvimento)
   shared/                  # utilitários genéricos (formatters, tipos comuns, hooks)
 public/
-  assets/                  # sprites, cenários, fontes pixel art (guia: docs/art-guide.md)
+  assets/                  # fontes
 ```
 
 Regras da estrutura:

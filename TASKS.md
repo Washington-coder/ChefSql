@@ -21,7 +21,7 @@
 - [x] Criar `.gitignore`, `.gitattributes` (EOL LF) e `.prettierignore`
 - [x] Criar `index.html` (lang pt-BR, title, root, meta viewport)
 - [x] Organizar estrutura de pastas modular (`src/game/engine|levels|scoring|patience|store|scene|storage`, `src/components`, `src/screens`, `src/shared`, `src/styles`, `src/test`)
-- [x] Baixar fonte pixel art local (Press Start 2P) em `public/assets/fonts` (offline, sem CDN)
+- [x] Baixar fonte pixel art local (Jersey 10) em `public/assets/fonts` (offline, sem CDN)
 - [x] Criar estilos globais com paleta de cozinha e classes de botão pixel art
 - [x] Respeitar `prefers-reduced-motion` (spec §16.2)
 
@@ -117,8 +117,10 @@
 - [x] Animar `UPDATE` → chefe reetiqueta/organiza itens
 - [x] Animar `INNER JOIN` → linha de montagem conecta pedidos e receitas
 - [x] Animar erro → personagem dá de ombros / leve shake
-- [ ] Sprites/tilesets/fontes em `public/assets/sprites`, `public/assets/tilesets` (sprites, fonte e cenários prontos em imagem inteira, ver [`docs/art-guide.md`](docs/art-guide.md); tilesets pendentes)
-- [x] Página `art-demo.html`, só em desenvolvimento, para testar cena, sprites, animações e artes conceituais, com validação automática dos arquivos de arte
+- [x] Arte dos quatro dias em `src/game/art` (pratos, ingredientes, ícones e personagens como grades de letras) e fontes em `public/assets/fonts`, ver [`docs/art-guide.md`](docs/art-guide.md)
+- [x] Visual minimalista: cenários, personagens, ícones e interface com uma cor dominante por dia
+- [x] Animar `COUNT` e outras contas, `GROUP BY` e o filtro do `WHERE` com o resultado real da consulta
+- [x] Página `art-demo.html`, só em desenvolvimento, para testar cena, desenhos, animações e artes conceituais, com validação automática dos desenhos
 - [x] Lazy-load do Phaser e do sql.js se o bundle inicial ficar grande
 - [x] Manter 60 fps na cena sem re-render do React por frame
 
@@ -145,7 +147,7 @@
 - [ ] Bug corrigido sempre acompanhado de teste de regressão
 - [x] Pipeline verde: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build`
 - [x] Revisar responsividade (desktop e tablet; mobile opcional, RNF03)
-- [ ] Acessibilidade: contraste, navegação por teclado, `aria-label` em botões só com ícone (RNF05) (teclado, foco visível e leitores de tela feitos; falta revisar o contraste do texto dos botões laranja)
+- [x] Acessibilidade: contraste, navegação por teclado, `aria-label` em botões só com ícone (RNF05)
 
 ## 17. Metas do MVP e v2 (spec §18)
 

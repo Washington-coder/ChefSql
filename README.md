@@ -57,7 +57,7 @@ No Windows, se todos os testes falharem com `Vitest failed to find the current s
 
 ## Testar a arte do jogo
 
-Com `npm run dev` ligado, abra http://localhost:5173/art-demo.html. A página mostra a cena montada, todos os sprites e animações e as artes conceituais. Ela só existe em desenvolvimento e não entra em `npm run build`.
+Com `npm run dev` ligado, abra http://localhost:5173/art-demo.html. A página mostra a cena de cada dia, a reação a cada comando, todos os pratos, ingredientes e ícones e as artes conceituais. Ela só existe em desenvolvimento e não entra em `npm run build`.
 
 Para trocar ou criar uma arte, siga o [guia da arte](docs/art-guide.md) ou use a skill `/add-art` no Claude Code.
 
@@ -70,4 +70,4 @@ TypeScript, React, Vite, Zustand, sql.js, Phaser 4, Vitest e React Testing Libra
 - [specifications.md](specifications.md): regras do jogo, tabelas, missões e telas.
 - [AGENTS.md](AGENTS.md): estrutura do código, convenções e critérios de pronto.
 - [TASKS.md](TASKS.md): o que está feito e o que falta.
-- [docs/art-guide.md](docs/art-guide.md): sprites, animações e cenários, e como usá-los.
+- [docs/art-guide.md](docs/art-guide.md): desenhos, cenários e animações, e como mudá-los.

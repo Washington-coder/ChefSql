@@ -336,7 +336,7 @@ chef-sql/
 ├── vite.config.ts
 ├── tsconfig.json
 ├── public/
-│   └── assets/            # sprites, tilesets, fontes pixel art
+│   └── assets/            # fontes (os desenhos ficam em src/game/art)
 └── src/
     ├── main.tsx
     ├── App.tsx
@@ -387,8 +387,9 @@ Cada missão é definida por:
 ## 16. Design Visual — Pixel Art Retro + Animações Modernas
 
 ### 16.1 Estética
-- **Pixel art estilo retro** (16-bit / inspiração em jogos clássicos) para cenários, personagens e objetos.
-- Paleta de cores coesa para a cozinha (madeira, metal, vegetais, carnes) com acentos vibrantes.
+- **Pixel art minimalista** para cenários, personagens e objetos: sem contorno, dois tons por peça e só o detalhe necessário para reconhecer.
+- Uma cor dominante por dia (amarelo, terracota, verde e roxo), usada no cenário e na interface. A cor forte sobra para a comida, os pedidos e as pessoas.
+- Interface chapada, sem bordas grossas nem sombras.
 - Tipografia pixel art para títulos e uma fonte legível para os textos de missão e editor.
 
 ### 16.2 Animações modernas sobre o pixel art
