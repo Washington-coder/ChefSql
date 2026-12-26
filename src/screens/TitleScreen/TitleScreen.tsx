@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import ChefPortrait from '../../components/ChefPortrait/ChefPortrait'
 import './TitleScreen.css'
 
 interface TitleScreenProps {
@@ -40,6 +41,7 @@ function TitleScreen({ onPlay, onSandbox }: TitleScreenProps) {
         <span />
       </div>
 
+      <ChefPortrait scale={6} className="title-screen__chef" />
       <section className="pixel-panel title-screen__panel">
         <p className="title-screen__kicker">Bem-vindo ao</p>
         <h1 className="title-screen__logo" aria-label="Chef SQL">
@@ -79,7 +81,7 @@ function TitleScreen({ onPlay, onSandbox }: TitleScreenProps) {
               Chef SQL é um jogo educativo para praticar SQL em uma cozinha real.
             </p>
             <ul className="title-screen__credits-list">
-              <li>Arte e conceito: pixel art retro + animações modernas</li>
+              <li>Arte e conceito: pixel art minimalista com animações suaves</li>
               <li>Stack: React, TypeScript, Vite, Phaser 4, sql.js</li>
             </ul>
             <button

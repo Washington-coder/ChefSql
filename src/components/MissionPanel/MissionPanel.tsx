@@ -1,4 +1,5 @@
 import type { Mission } from '../../game/levels/mission'
+import ChefPortrait from '../ChefPortrait/ChefPortrait'
 import HintButton from '../HintButton/HintButton'
 import './MissionPanel.css'
 
@@ -30,10 +31,11 @@ function MissionPanel({
       className={`mission-panel${isCompleted ? ' mission-panel--completed' : ''}`}
       aria-label="Missão"
     >
-      <p className="mission-panel__label">
-        {isCompleted ? 'Pedido pronto!' : `Missão ${missionNumber}/${missionCount}`}
-      </p>
+      <ChefPortrait scale={3} isHappy={isCompleted} className="mission-panel__chef" />
       <div className="mission-panel__text" aria-live="polite">
+        <p className="mission-panel__label">
+          {isCompleted ? 'Pedido pronto!' : `Missão ${missionNumber}/${missionCount}`}
+        </p>
         {hintsUsed > 0 && !isCompleted ? (
           // As dicas tomam o lugar da história para o balão não empurrar o editor para fora da tela.
           <ol className="mission-panel__hints" aria-label="Dicas">

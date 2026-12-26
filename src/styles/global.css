@@ -1,41 +1,75 @@
 @font-face {
-  font-family: 'Press Start 2P';
-  src: url('/assets/fonts/PressStart2P-Regular.woff2') format('woff2');
+  font-family: 'Jersey 10';
+  src: url('/assets/fonts/Jersey10.woff2') format('woff2');
   font-weight: 400;
-  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('/assets/fonts/Figtree.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/fonts/JetBrainsMono.woff2') format('woff2');
+  font-weight: 400 700;
   font-display: swap;
 }
 
 :root {
-  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
-  --font-body: ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
+  color-scheme: dark;
 
-  --color-bg: #17110e;
-  --color-bg-deep: #0d0907;
-  --color-panel: #241a15;
-  --color-panel-light: #33241c;
-  --color-panel-deep: #1d1511;
-  --color-border: #4a3526;
-  --color-border-dark: #191210;
-  --color-text: #f5e9d5;
-  --color-text-dim: #b8a68f;
-  --color-fire: #ff6b35;
-  --color-fire-dark: #b83a12;
-  --color-gold: #ffc94d;
-  --color-green: #7ec850;
-  --color-red: #e5484d;
-  --color-red-dark: #6b2228;
-  --color-green-dark: #33571f;
+  --font-title: 'Jersey 10', 'Trebuchet MS', sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', Consolas, monospace;
 
-  /* Balão da missão: o único painel claro da interface. */
-  --color-paper: #f5ead8;
-  --color-paper-shadow: #cdb9a6;
-  --color-ink: #2b1a1a;
+  /* Estas três mudam com o dia: veja [data-day] abaixo. */
+  --color-bg: #431d2e;
+  --color-panel: #562839;
+  --color-line: #7d4759;
 
-  --color-patience-eating: #8cc4ee;
-  --color-patience-calm: #8fdc5c;
-  --color-patience-waiting: #ffc94d;
-  --color-patience-angry: #ff4f55;
+  --color-text: #fff4e4;
+  --color-text-dim: #e3c4bd;
+  --color-accent: #ffd05a;
+  --color-success: #a6e08a;
+  --color-error: #ffae8a;
+
+  /* Painéis claros: missão e botão ligado. */
+  --color-paper: #fff4e4;
+  --color-ink: #2a1a2e;
+  --color-paper-accent: #a83a28;
+  --color-paper-success: #2f6b3c;
+
+  --color-patience-eating: #8cc8ee;
+  --color-patience-calm: #7cc25e;
+  --color-patience-waiting: #ffc94a;
+  --color-patience-angry: #ea5a43;
+
+  /* Passa um pouco do ponto e volta, como nos personagens. */
+  --ease-spring: cubic-bezier(0.3, 1.9, 0.5, 1);
+  --ease-enter: cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+/* Cada dia tinge a interface com um tom escuro da cor do cenário. */
+[data-day='1'] {
+  --color-bg: #4c2434;
+  --color-panel: #5f3044;
+  --color-line: #8a5266;
+}
+
+[data-day='3'] {
+  --color-bg: #1c3d3b;
+  --color-panel: #28514d;
+  --color-line: #457a73;
+}
+
+[data-day='4'] {
+  --color-bg: #191233;
+  --color-panel: #281d4d;
+  --color-line: #493a7c;
 }
 
 *,
@@ -57,7 +91,6 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
-  -webkit-font-smoothing: none;
 }
 
 button {
@@ -69,52 +102,54 @@ button {
 }
 
 :focus-visible {
-  outline: 3px dashed var(--color-gold);
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
 
 .pixel-button {
-  font-family: var(--font-pixel);
-  font-size: 0.75rem;
-  line-height: 1.2;
-  text-transform: uppercase;
-  padding: 0.85rem 1.4rem;
-  border: 3px solid var(--color-border-dark);
-  background: var(--color-panel-light);
-  color: var(--color-text);
-  box-shadow: 0 5px 0 0 var(--color-border-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  background: var(--color-panel);
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  line-height: 1.1;
   transition:
-    transform 120ms ease,
-    box-shadow 120ms ease,
-    background 120ms ease;
+    transform 350ms var(--ease-spring),
+    background 250ms ease;
 }
 
 .pixel-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 0 0 var(--color-border-dark);
-  background: #3e2c20;
+  transform: translateY(-3px);
 }
 
 .pixel-button:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 0 var(--color-border-dark);
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 80ms;
 }
 
 .pixel-button:disabled {
   transform: none;
-  box-shadow: 0 5px 0 0 var(--color-border-dark);
-  background: var(--color-panel-light);
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-.pixel-button--primary {
-  background: var(--color-fire);
-  color: #fff7ef;
+.pixel-button[aria-pressed='true'] {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
-.pixel-button--primary:hover {
-  background: #ff7f4d;
+.pixel-button--primary {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* Sobre um painel da mesma cor, o botão comum precisa de um tom acima. */
+.pixel-panel .pixel-button:not(.pixel-button--primary, [aria-pressed='true']) {
+  background: var(--color-line);
 }
 
 .sr-only {
@@ -127,13 +162,8 @@ button {
   white-space: nowrap;
 }
 
-/* Para mudar a distância da sombra, defina --panel-shadow no componente. */
 .pixel-panel {
-  border: 4px solid var(--color-border-dark);
-  background: linear-gradient(180deg, var(--color-panel) 0%, var(--color-panel-deep) 100%);
-  box-shadow:
-    inset 0 0 0 3px var(--color-border),
-    var(--panel-shadow, 8px) var(--panel-shadow, 8px) 0 0 rgba(0, 0, 0, 0.45);
+  background: var(--color-panel);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,6 +171,7 @@ button {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

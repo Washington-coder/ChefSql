@@ -1,3 +1,4 @@
+import ChefPortrait from '../../components/ChefPortrait/ChefPortrait'
 import StarRating from '../../components/StarRating/StarRating'
 import { MAX_RATING, MAX_STARS } from '../../game/config'
 import { DAY_CONTENT, type DayId } from '../../game/levels/dayContent'
@@ -21,7 +22,8 @@ function ResultScreen({ result, nextDayId, onNextDay, onReplay, onBackToMap }: R
   const { dayId, score, stars, averageRating, ratings, angryCustomerCount, missions } = result
 
   return (
-    <main className="result-screen">
+    <main className="result-screen" data-day={dayId}>
+      <ChefPortrait scale={5} isHappy className="result-screen__chef" />
       <section className="pixel-panel result-screen__panel" aria-labelledby="result-title">
         <h1 id="result-title" className="result-screen__title">
           Dia {dayId} · {DAY_CONTENT[dayId].title}
@@ -33,7 +35,12 @@ function ResultScreen({ result, nextDayId, onNextDay, onReplay, onBackToMap }: R
         </p>
 
         <div className="result-screen__stars">
-          <StarRating value={stars} max={MAX_STARS} label={`${stars} de ${MAX_STARS} estrelas`} />
+          <StarRating
+            value={stars}
+            max={MAX_STARS}
+            label={`${stars} de ${MAX_STARS} estrelas`}
+            scale={6}
+          />
         </div>
         <p className="result-screen__score">{score} pontos</p>
 

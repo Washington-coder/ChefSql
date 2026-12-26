@@ -1,3 +1,4 @@
+import ScenePreview from '../../components/ScenePreview/ScenePreview'
 import StarRating from '../../components/StarRating/StarRating'
 import { MAX_RATING, MAX_STARS } from '../../game/config'
 import { DAY_CONTENT, DAY_IDS, type DayId } from '../../game/levels/dayContent'
@@ -36,33 +37,37 @@ function LevelSelectScreen({ onBack, onSelectDay }: LevelSelectScreenProps) {
               key={dayId}
               type="button"
               className="pixel-panel level-select-screen__card"
+              data-day={dayId}
               disabled={!isUnlocked}
               onClick={() => onSelectDay(dayId)}
             >
-              <span className="level-select-screen__card-day">Dia {dayId}</span>
-              <span className="level-select-screen__card-title">
-                {title} · {place}
+              <ScenePreview dayId={dayId} scale={2} className="level-select-screen__card-scene" />
+              <span className="level-select-screen__card-text">
+                <span className="level-select-screen__card-day">Dia {dayId}</span>
+                <span className="level-select-screen__card-title">
+                  {title} · {place}
+                </span>
+                <span className="level-select-screen__card-focus">{focus}</span>
+                {isUnlocked ? (
+                  <StarRating
+                    value={record?.stars ?? 0}
+                    max={MAX_STARS}
+                    label={`${record?.stars ?? 0} de ${MAX_STARS} estrelas`}
+                  />
+                ) : (
+                  <span className="level-select-screen__card-status">
+                    Bloqueado: termine o dia {dayId - 1}
+                  </span>
+                )}
+                {record !== undefined ? (
+                  <span className="level-select-screen__card-status">
+                    {record.score} pontos
+                    {record.averageRating !== null
+                      ? ` · clientes ${record.averageRating.toLocaleString('pt-BR')}/${MAX_RATING}`
+                      : ''}
+                  </span>
+                ) : null}
               </span>
-              <span className="level-select-screen__card-focus">{focus}</span>
-              {isUnlocked ? (
-                <StarRating
-                  value={record?.stars ?? 0}
-                  max={MAX_STARS}
-                  label={`${record?.stars ?? 0} de ${MAX_STARS} estrelas`}
-                />
-              ) : (
-                <span className="level-select-screen__card-status">
-                  Bloqueado: termine o dia {dayId - 1}
-                </span>
-              )}
-              {record !== undefined ? (
-                <span className="level-select-screen__card-status">
-                  {record.score} pontos
-                  {record.averageRating !== null
-                    ? ` · clientes ${record.averageRating.toLocaleString('pt-BR')}/${MAX_RATING}`
-                    : ''}
-                </span>
-              ) : null}
             </button>
           )
         })}

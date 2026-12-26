@@ -1,46 +1,62 @@
 .result-screen {
   display: grid;
-  place-items: center;
+  align-content: center;
+  justify-items: center;
   min-height: 100dvh;
   padding: 1.5rem 1rem;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% -10%, var(--color-panel-light) 0%, transparent 62%),
-    var(--color-bg-deep);
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* O chef comemora por trás do painel, que faz as vezes de balcão. */
+.result-screen__chef {
+  animation: chef-cheer 900ms var(--ease-enter) 200ms both;
+}
+
+@keyframes chef-cheer {
+  from {
+    transform: translateY(100%);
+  }
+  60% {
+    transform: translateY(-16px);
+  }
 }
 
 .result-screen__panel {
+  position: relative;
   width: min(760px, 100%);
-  padding: 1.8rem;
+  padding: 1.6rem;
+  border-top: 12px solid var(--color-paper);
   text-align: center;
 }
 
 .result-screen__title {
   margin: 0;
-  font-family: var(--font-pixel);
-  font-size: 1rem;
+  font-family: var(--font-title);
+  font-size: 2.4rem;
   font-weight: 400;
-  color: var(--color-gold);
+  line-height: 1;
 }
 
 .result-screen__subtitle {
-  margin: 0.7rem 0 1rem;
+  margin: 0.4rem 0 1.2rem;
   color: var(--color-text-dim);
 }
 
 .result-screen__stars .star-rating {
-  --star-size: 64px;
+  gap: 0.9rem;
 }
 
 .result-screen__stars .star-rating__star {
-  animation: result-star 450ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation: result-star 550ms var(--ease-spring) 500ms both;
 }
 
 .result-screen__stars .star-rating__star:nth-child(2) {
-  animation-delay: 180ms;
+  animation-delay: 680ms;
 }
 
 .result-screen__stars .star-rating__star:nth-child(3) {
-  animation-delay: 360ms;
+  animation-delay: 860ms;
 }
 
 @keyframes result-star {
@@ -50,25 +66,24 @@
 }
 
 .result-screen__score {
-  margin: 0.4rem 0 1.2rem;
-  font-family: var(--font-pixel);
-  font-size: 0.95rem;
-  color: var(--color-green);
+  margin: 0.5rem 0 1.2rem;
+  font-family: var(--font-title);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-accent);
 }
 
 .result-screen__section {
   padding: 1rem 0;
-  border-top: 3px solid var(--color-border);
-  font-size: 0.88rem;
+  border-top: 1px solid var(--color-line);
 }
 
 .result-screen__section-title {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-pixel);
-  font-size: 0.62rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
   font-weight: 400;
-  text-transform: uppercase;
-  color: var(--color-gold);
+  line-height: 1.1;
 }
 
 .result-screen__average {
@@ -77,7 +92,9 @@
   justify-content: center;
   gap: 0.8rem;
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  line-height: 1;
 }
 
 .result-screen__ratings {
@@ -105,18 +122,14 @@
 
 .result-screen__mission-detail {
   display: block;
-  font-size: 0.8rem;
-  color: var(--color-green);
+  font-size: 0.9rem;
+  color: var(--color-success);
 }
 
 .result-screen__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.9rem;
+  gap: 0.6rem;
   margin-top: 0.6rem;
-}
-
-.result-screen__actions .pixel-button {
-  font-size: 0.65rem;
 }

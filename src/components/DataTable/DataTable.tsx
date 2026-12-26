@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { CellValue } from '../../game/engine/sqlDatabase'
 import './DataTable.css'
 
@@ -38,7 +39,12 @@ function DataTable({
             </thead>
             <tbody>
               {rows.map((row, rowIndex) => (
-                <tr key={rowIndex} data-tone={getRowTone?.(row, rowIndex)}>
+                <tr
+                  key={rowIndex}
+                  data-tone={getRowTone?.(row, rowIndex)}
+                  // As linhas entram uma depois da outra.
+                  style={{ '--row': rowIndex } as CSSProperties}
+                >
                   {row.map((cell, cellIndex) => (
                     <td key={`${rowIndex}-${cellIndex}`}>
                       {cell === null ? (

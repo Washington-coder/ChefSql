@@ -1,3 +1,6 @@
+import { ICON_ART } from '../../game/art/icons'
+import PixelIcon from '../PixelIcon/PixelIcon'
+
 interface HintButtonProps {
   hintsUsed: number
   hintCount: number
@@ -16,6 +19,7 @@ function HintButton({ hintsUsed, hintCount, isDisabled = false, onReveal }: Hint
       disabled={isDisabled || hintsLeft === 0}
       title="Cada dica tira alguns pontos da missão"
     >
+      <PixelIcon art={ICON_ART.hint} />
       {hintsLeft === 0 ? 'Sem dicas' : `Dica (${hintsLeft})`}
     </button>
   )

@@ -44,7 +44,7 @@ function GameScreen({ dayId, onExit, onFinish }: GameScreenProps) {
   }, [phase, onFinish])
 
   return (
-    <main className="game-screen">
+    <main className="game-screen" data-day={dayId}>
       <header className="game-screen__header">
         <div className="game-screen__header-buttons">
           <button type="button" className="pixel-button" onClick={onExit}>
@@ -98,17 +98,15 @@ function GameBoard({ dayId, onExit }: Pick<GameScreenProps, 'dayId' | 'onExit'>)
 
   return (
     <>
-      <div className="game-screen__mission">
-        <MissionPanel
-          mission={mission}
-          missionNumber={game.missionIndex + 1}
-          missionCount={missions.length}
-          hintsUsed={game.hintsUsed}
-          earnedPoints={isCompleted ? (game.completedMissions.at(-1)?.score ?? 0) : null}
-          onRevealHint={game.revealHint}
-          onNext={handleNext}
-        />
-      </div>
+      <MissionPanel
+        mission={mission}
+        missionNumber={game.missionIndex + 1}
+        missionCount={missions.length}
+        hintsUsed={game.hintsUsed}
+        earnedPoints={isCompleted ? (game.completedMissions.at(-1)?.score ?? 0) : null}
+        onRevealHint={game.revealHint}
+        onNext={handleNext}
+      />
 
       <KitchenStage dayId={dayId} customers={game.customers} seatedIds={game.seatedIds} />
 

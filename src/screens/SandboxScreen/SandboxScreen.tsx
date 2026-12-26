@@ -31,7 +31,7 @@ function SandboxScreen({ onBack }: SandboxScreenProps) {
   const [resetCount, setResetCount] = useState(0)
 
   return (
-    <main className="sandbox-screen">
+    <main className="sandbox-screen" data-day={dayId}>
       <header className="sandbox-screen__header">
         <button type="button" className="pixel-button" onClick={onBack}>
           ← Voltar
